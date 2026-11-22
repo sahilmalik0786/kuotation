@@ -141,4 +141,4 @@ npx tsc --noEmit        # Type-check without emitting
 
 ## License
 
-MIT
+MIT# kuotation
