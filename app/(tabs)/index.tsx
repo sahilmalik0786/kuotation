@@ -1,98 +1,172 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import ActivityCard from "@/components/ActivityCard";
+import BigCard from "@/components/BigCard";
+import Greetings from "@/components/Greetings";
+import { OpacityPressable } from "@/components/Pressable";
+import { useAuth } from "@/context/AuthContext";
+import { formatCurrency } from "@/utils/formatters";
+import { quoteStorage, SavedQuote } from "@/utils/quoteStorage";
+import Icon from "@react-native-vector-icons/ionicons";
+import { router, useFocusEffect } from "expo-router";
+import React, { useCallback, useState } from "react";
+import { FlatList, Text, UIManager, View } from "react-native";
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
-
-export default function HomeScreen() {
-  return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
-
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
-  );
+// Enable layout animations for FlatList
+if (UIManager.setLayoutAnimationEnabledExperimental) {
+  UIManager.setLayoutAnimationEnabledExperimental(true);
 }
 
-const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-  },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
-  },
-});
+const footer = () => {
+  return <View className="min-h-80" />;
+};
+
+export default function Index() {
+  const { user } = useAuth();
+  const [quotes, setQuotes] = useState<SavedQuote[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  const loadQuotes = useCallback(async () => {
+    if (!user) {
+      setQuotes([]);
+      setLoading(false);
+      return;
+    }
+    try {
+      const savedQuotes = await quoteStorage.getAll(user.id);
+      setQuotes(savedQuotes);
+    } catch (error) {
+      console.error("Error loading quotes:", error);
+    } finally {
+      setLoading(false);
+    }
+  }, [user]);
+
+  useFocusEffect(
+    useCallback(() => {
+      loadQuotes();
+    }, [loadQuotes]),
+  );
+
+  const recentQuotes = quotes.slice(0, 5);
+
+  const totalRevenue = quotes
+    .filter((q) => q.status === "sent")
+    .reduce((sum, q) => sum + q.total, 0);
+
+  const draftCount = quotes.filter((q) => q.status === "draft").length;
+  const sentCount = quotes.filter((q) => q.status === "sent").length;
+
+  const renderHeader = () => (
+    <View className="pb-2">
+      {/* Navbar at top - only on index screen */}
+      {/* 
+      <Navbar /> */}
+
+      <Greetings />
+
+      {/* Stats Cards - Fluz style audience cards */}
+      <View className="flex-row gap-4 mb-6">
+        <BigCard
+          title="Total Revenue"
+          value={formatCurrency(totalRevenue)}
+          icon="cash"
+          variant="green"
+        />
+        <BigCard
+          title="Total Quotes"
+          value={quotes.length.toString()}
+          icon="document"
+          variant="blue"
+        />
+      </View>
+      <View className="flex-row gap-4 mb-6">
+        <BigCard
+          title="Drafts"
+          value={draftCount.toString()}
+          icon="document-text"
+          variant="amber"
+        />
+        <BigCard
+          title="Sent"
+          value={sentCount.toString()}
+          icon="send"
+          variant="mint"
+        />
+      </View>
+
+      {/* Recent Activity Header */}
+      <View className="flex-row justify-between items-center mb-4">
+        <Text className="text-xl text-ink">Recent Quotes</Text>
+        <OpacityPressable
+          onPress={() => router.push("/newQuote")}
+          activeOpacity={0.8}
+          className="flex-row items-center gap-2"
+        >
+          <Text className="text-button text-green">View All</Text>
+          <Icon name="arrow-forward" size={18} color="#21ba4c" />
+        </OpacityPressable>
+      </View>
+    </View>
+  );
+
+  const renderEmpty = () => (
+    <View className="flex-1 items-center justify-center py-24 px-6">
+      <View className="w-24 h-24 rounded-full bg-stone items-center justify-center mb-6">
+        <Icon name="document-text-outline" size={48} color="#221919" />
+      </View>
+      <Text className="text-heading-lg text-ink text-center mb-2">
+        No Quotes Yet
+      </Text>
+      <Text className="text-body text-muted-inverse text-center mb-8 px-4">
+        Create your first quote to get started
+      </Text>
+      <OpacityPressable
+        onPress={() => router.push("/newQuoteEdit")}
+        activeOpacity={0.9}
+        className="btn-primary"
+      >
+        <Text className="text-button text-cream">Create Quote</Text>
+      </OpacityPressable>
+    </View>
+  );
+
+  // Separator component for spacing between list items
+  const ItemSeparator = () => <View style={{ height: 16 }} />;
+
+  return (
+    <View className="flex-1 bg-canvas">
+      {loading ? (
+        <View className="flex-1 items-center justify-center">
+          <Text className="text-body text-muted">Loading...</Text>
+        </View>
+      ) : (
+        <FlatList
+          data={recentQuotes}
+          renderItem={({ item }) => (
+            <ActivityCard
+              quote={item}
+              onPress={() =>
+                router.push({
+                  pathname: "/newQuoteEdit",
+                  params: { quoteId: item.id },
+                })
+              }
+            />
+          )}
+          keyExtractor={(item) => item.id}
+          contentContainerStyle={{ paddingHorizontal: 14, paddingBottom: 20 }}
+          showsVerticalScrollIndicator={false}
+          ListHeaderComponent={renderHeader}
+          ListFooterComponent={footer}
+          ListEmptyComponent={renderEmpty}
+          ItemSeparatorComponent={ItemSeparator}
+          // Smooth layout animations for list items
+          getItemLayout={(_, index) => ({
+            length: 108,
+            offset: 108 * index,
+            index,
+          })}
+        />
+      )}
+    </View>
+  );
+}
