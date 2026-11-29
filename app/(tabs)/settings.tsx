@@ -1,7 +1,6 @@
 import { OpacityPressable } from "@/components/Pressable";
 import { useAuth } from "@/context/AuthContext";
 import { getUserClients, getUserQuotes } from "@/lib/supabase";
-import { formatCurrency } from "@/utils/formatters";
 import Icon from "@react-native-vector-icons/ionicons";
 import { router } from "expo-router";
 import React, { useEffect, useState } from "react";
@@ -61,10 +60,10 @@ const SettingsScreen = () => {
         showsVerticalScrollIndicator={false}
       >
         {/* User Profile Section - Fluz style card */}
-        <View className="bg-white rounded-2xl p-5 mb-6 border border-stone-shade">
+        <View className="bg-background rounded-2xl p-5 mt-4 elevation-md border border-accent-foreground">
           <View className="flex-row items-center gap-4">
             <View className="w-14 h-14 rounded-full bg-charcoal items-center justify-center">
-              <Text className="text-xl font-bold text-nav-text">
+              <Text className="text-xl font-bold text-nav-text capitalize">
                 {user?.email?.charAt(0).toUpperCase() || "U"}
               </Text>
             </View>
@@ -81,9 +80,11 @@ const SettingsScreen = () => {
 
         {/* Stats Section - Fluz style audience cards */}
         <View className="mb-6">
-          <Text className="text-eyebrow text-muted mb-4">Overview</Text>
+          <Text className="text-eyebrow text-muted-inverse mb-2 mt-6">
+            Overview
+          </Text>
           <View className="flex-row gap-4">
-            <View className="flex-1 audience-card border-accent-foreground shadow-action-ink shadow-xs border">
+            <View className="flex-1 audience-card border-accent-foreground shadow-action-ink elevation-sm border ">
               <View className="p-5">
                 <Text className="text-3xl text-ink text-center">
                   {stats.quotes}
@@ -93,7 +94,7 @@ const SettingsScreen = () => {
                 </Text>
               </View>
             </View>
-            <View className="flex-1 audience-card border-accent-foreground shadow-action-ink shadow-xs border">
+            <View className="flex-1 audience-card border-accent-foreground elevation-sm border">
               <View className="p-5">
                 <Text className="text-3xl text-ink text-center">
                   {stats.clients}
@@ -103,7 +104,7 @@ const SettingsScreen = () => {
                 </Text>
               </View>
             </View>
-            <View className="flex-1 audience-card border-accent-foreground shadow-action-ink shadow-xs border">
+            {/* <View className="flex-1 audience-card border-accent-foreground shadow-action-ink shadow-xs border">
               <View className="p-5">
                 <Text className="text-3xl text-ink text-center">
                   {formatCurrency(stats.revenue)}
@@ -112,24 +113,22 @@ const SettingsScreen = () => {
                   Revenue (Sent)
                 </Text>
               </View>
-            </View>
+            </View> */}
           </View>
         </View>
 
         {/* Settings Options - Fluz style list */}
-        <View className="bg-white rounded-2xl overflow-hidden mb-6 border border-stone-shade">
-          <View className="px-5 py-4 border-b border-stone-shade">
+        <View className="bg-background rounded-2xl overflow-hidden mb-6 border border-accent-foreground  ">
+          <View className="px-5 py-4 border-b border-accent-foreground bg-background">
             <Text className="text-eyebrow text-muted-inverse">Settings</Text>
           </View>
 
           <OpacityPressable
-            className="flex-row items-center justify-between px-5 py-4 border-b border-stone-shade"
-            onPress={() =>
-              Alert.alert("Coming Soon", "Account settings coming soon")
-            }
+            className="flex-row items-center justify-between px-5 py-4 border-b border-accent-foreground  bg-background"
+            onPress={() => router.push("/account")}
             activeOpacity={0.8}
           >
-            <View className="w-10 h-10 rounded-xl bg-stone items-center justify-center mr-4">
+            <View className="w-10 h-10 rounded-lg bg-stone items-center justify-center mr-4">
               <Icon name="person-outline" size={24} color="#221919" />
             </View>
             <Text className="text-body text-ink flex-1">Account</Text>
@@ -137,7 +136,7 @@ const SettingsScreen = () => {
           </OpacityPressable>
 
           <OpacityPressable
-            className="flex-row items-center justify-between px-5 py-4 border-b border-stone-shade"
+            className="flex-row items-center justify-between px-5 py-4  border-b border-accent-foreground  bg-background"
             onPress={() =>
               Alert.alert("Coming Soon", "Company info settings coming soon")
             }
@@ -151,7 +150,7 @@ const SettingsScreen = () => {
           </OpacityPressable>
 
           <OpacityPressable
-            className="flex-row items-center justify-between px-5 py-4"
+            className="flex-row items-center justify-between px-5 py-4  border-b border-accent-foreground bg-background"
             onPress={() =>
               Alert.alert("Coming Soon", "Notification settings coming soon")
             }
@@ -166,8 +165,8 @@ const SettingsScreen = () => {
         </View>
 
         {/* About Section */}
-        <View className="bg-white rounded-2xl overflow-hidden mb-6 border border-stone-shade">
-          <View className="px-5 py-4 border-b border-stone-shade">
+        <View className="bg-background rounded-xl mb-6 border border-accent-foreground h-fit w-fit border-b">
+          <View className="px-5 py-4 border-b border-stone-shade bg-background">
             <Text className="text-eyebrow text-muted-inverse">About</Text>
           </View>
 

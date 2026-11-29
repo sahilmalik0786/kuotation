@@ -29,13 +29,13 @@ const ActivityCard = ({ quote, onPress }: ActivityCardProps) => {
   return (
     <CardPressable
       onPress={onPress}
-      className="w-full  rounded-2xl p-4 flex-row items-center gap-4 border border-stone-shade shadow-xs shadow-action-ink"
+      className="w-full  rounded-2xl p-4 flex-row items-center gap-4 border border-accent-foreground shadow-lg shadow-action-ink"
     >
       <View
-        className="w-11 h-11 rounded-xl items-center justify-center"
+        className="w-11 h-11 rounded-lg items-center justify-center "
         style={{ backgroundColor: `${statusConfig.color}20` }}
       >
-        <Icon name={statusConfig.icon} size={22} color={statusConfig.color} />
+        <Icon name={statusConfig.icon} size={22} className="text-charcoal" />
       </View>
       <View className="flex-1 min-w-0">
         <View className="flex-row justify-between items-center mb-1 gap-2">
@@ -53,7 +53,7 @@ const ActivityCard = ({ quote, onPress }: ActivityCardProps) => {
           {formatDateShort(quote.date)}
         </Text>
       </View>
-      <View className="items-end min-w-[100px]">
+      <View className="items-end min-w-25">
         <Text className="text-xl text-seafoam">
           {formatCurrency(quote.total)}
         </Text>

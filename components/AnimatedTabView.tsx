@@ -1,21 +1,21 @@
 import { tabs } from "@/constants/data";
+import Icon from "@react-native-vector-icons/ionicons";
 import React, { Suspense, lazy, useState } from "react";
 import { Dimensions, StyleSheet, View, useColorScheme } from "react-native";
 import Animated, {
-  useAnimatedStyle,
-  useDerivedValue,
-  useSharedValue,
-  withSpring,
+    interpolate,
+    useAnimatedStyle,
+    useDerivedValue,
+    useSharedValue,
+    withSpring,
+    withTiming,
 } from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
 import {
-  SceneMap,
-  SceneRendererProps,
-  TabBarProps,
-  TabView,
+    SceneRendererProps,
+    TabBarProps,
+    TabView,
 } from "react-native-tab-view";
-import Icon from "@react-native-vector-icons/ionicons";
-import Navbar from "./Navbar";
 
 const { width: SCREEN_WIDTH } = Dimensions.get("window");
 const TOTAL_TABS = tabs.length;
@@ -43,15 +43,6 @@ const SettingsScreen = lazy(() =>
   import("@/app/(tabs)/settings").then((m) => ({ default: m.default })),
 );
 
-const routeMap = {
-  index: DashboardScreen,
-  clients: ClientsScreen,
-  newQuote: NewQuoteScreen,
-  settings: SettingsScreen,
-};
-
-const scenes = SceneMap(routeMap);
-
 // Direct component map for TypeScript
 const sceneComponents: Record<string, React.ComponentType<any>> = {
   index: DashboardScreen,
@@ -68,21 +59,30 @@ export const AnimatedTabView = () => {
     tabs.map((tab) => ({ key: tab.name, title: tab.title })),
   );
 
-  // Shared values for animated indicator
-  const translateX = useSharedValue(0);
+  // Shared values
   const activeIndex = useSharedValue(0);
+  const prevIndex = useSharedValue(0); // Tracks previous index for cross-fade
+  const crossFadeProgress = useSharedValue(0); // Animates 0→1 when transitioning
 
   // Tab bar background colors
   const tabBarBackground = colorScheme === "dark" ? "#221919" : "#ededec";
-  const tabBarShadow =
-    colorScheme === "dark" ? "rgba(0,0,0,0.3)" : "rgba(26,0,0,0.08)";
-  const indicatorColor = "#98bbf4"; // footer-blue
   const inactiveIconColor = colorScheme === "dark" ? "#aeaea6" : "#221919";
 
   // Sync shared values with React state
   const derivedIndex = useDerivedValue(() => {
     activeIndex.value = index;
-    return index;
+  }, [index]);
+
+  // Trigger cross-fade animation on index change (runs on UI thread)
+  const derivedFade = useDerivedValue(() => {
+    if (prevIndex.value !== index) {
+      // Start fade: old scene fades out (0→1)
+      crossFadeProgress.value = withTiming(1, { duration: 200 }, () => {
+        // Reset for next transition
+        crossFadeProgress.value = withTiming(0, { duration: 0 });
+      });
+      prevIndex.value = index;
+    }
   }, [index]);
 
   // Animated indicator style - matches CustomTab spring animation
@@ -99,19 +99,30 @@ export const AnimatedTabView = () => {
     };
   });
 
+  // Cross-fade styles - one per scene, created at top level (hooks rules)
+  const fadeStyles = routes.map((_, sceneIndex) =>
+    useAnimatedStyle(() => {
+      const isPreviousScene = sceneIndex === prevIndex.value;
+      const opacity = isPreviousScene
+        ? interpolate(crossFadeProgress.value, [1, 1], [1, 0], "clamp")
+        : 1;
+      return { opacity };
+    }),
+  );
+
   // Custom Tab Bar with animated bubble indicator
   const CustomTabBar = (props: TabBarProps<{ key: string; title: string }>) => {
     const { navigationState, jumpTo } = props;
 
     return (
-      <View style={styles.tabBarContainer}>
+      <View style={styles.tabBarContainer} className="bg-canvas ">
         <SafeAreaView edges={["bottom"]} style={styles.safeArea}>
           <View
             style={[
               styles.tabBar,
               // { backgroundColor: tabBarBackground, shadowColor: tabBarShadow },
             ]}
-            className="border-stone-shade border-2 bg-canvas"
+            className="border-accent-foreground border-2 bg-canvas "
           >
             {/* Animated Indicator - Sliding bubble */}
             <Animated.View
@@ -125,14 +136,18 @@ export const AnimatedTabView = () => {
                 animatedIndicatorStyle,
               ]}
               className={
-                "border border-stone-shade bg-linear-to-r from-button-blue via-periwinkle to-green"
+                "border border-shell bg-linear-to-r from-charcoal via-muted-foreground  to-muted-inverse"
               }
             />
 
             {/* Tab Buttons */}
             {tabs.map((tab, i) => {
               const isFocused = navigationState.index === i;
-              const iconName = tabIconMap[tab.name] as "home-outline" | "people-outline" | "add-circle-outline" | "settings-outline";
+              const iconName = tabIconMap[tab.name] as
+                | "home-outline"
+                | "people-outline"
+                | "add-circle-outline"
+                | "settings-outline";
               return (
                 <View
                   key={tab.name}
@@ -163,26 +178,26 @@ export const AnimatedTabView = () => {
     const Scene = sceneComponents[props.route.key];
     if (!Scene) return null;
 
+    // Find the scene index for cross-fade
+    const sceneIndex = routes.findIndex((r) => r.key === props.route.key);
+
     return (
-      <Suspense fallback={<View style={styles.loading} />}>
-        <Scene />
-      </Suspense>
+      <Animated.View style={[styles.sceneContainer, fadeStyles[sceneIndex]]}>
+        <Suspense fallback={<View style={styles.loading} />}>
+          <Scene />
+        </Suspense>
+      </Animated.View>
     );
   };
 
   return (
-    <View style={{ flex: 1, backgroundColor: tabBarBackground }}>
-      {/* Top Navbar - only shows on index screen */}
-      <SafeAreaView edges={["top"]}>
-        <Navbar />
-      </SafeAreaView>
-
+    <View style={{ flex: 1 }}>
       <TabView
         navigationState={{ index, routes }}
         renderScene={renderScene}
         renderTabBar={CustomTabBar}
         onIndexChange={setIndex}
-        swipeEnabled={true}
+        swipeEnabled={false}
         style={styles.tabView}
         tabBarPosition="bottom"
       />
@@ -193,6 +208,14 @@ export const AnimatedTabView = () => {
 const styles = StyleSheet.create({
   tabView: {
     flex: 1,
+  },
+  sceneContainer: {
+    flex: 1,
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
   },
   tabBarContainer: {
     position: "absolute",
@@ -212,7 +235,7 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
     shadowOffset: { width: 0, height: -4 },
-
+    // width: 80,
     shadowOpacity: 0.12,
     shadowRadius: 20,
     // elevation: 12,

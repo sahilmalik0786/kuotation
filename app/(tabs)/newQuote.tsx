@@ -43,11 +43,14 @@ const NewQuoteScreen = () => {
   );
 
   const handleCreateNewQuote = () => {
-    router.push("/newQuoteEdit");
+    router.navigate("/newQuoteEdit");
   };
 
   const handleEditQuote = (quote: SavedQuote) => {
-    router.push({ pathname: "/newQuoteEdit", params: { quoteId: quote.id } });
+    router.push({
+      pathname: "/newQuoteEdit",
+      params: { quoteId: quote.id },
+    });
   };
 
   const handleDeleteQuote = async (quote: SavedQuote) => {
@@ -92,17 +95,17 @@ const NewQuoteScreen = () => {
       onPress={() => handleEditQuote(item)}
       springConfig={SPRING_CONFIG.gentle}
       pressScale={0.98}
-      className="w-full bg-white p-4 rounded-xl border border-stone-shade mb-3 flex-row items-center justify-between"
+      className="w-full  p-4 rounded-xl border border-accent-foreground mb-2 flex-row items-center justify-between shadow-lg mt-2 shadow-action-ink"
     >
       <View className="flex-1">
         <View className="flex-row items-center justify-between mb-1">
           <Text className="text-card-heading text-ink">{item.quoteNumber}</Text>
-          <Text className="text-eyebrow text-muted-inverse">
+          <Text className="text-sm  text-muted-inverse">
             {formatDate(item.date)}
           </Text>
         </View>
         <Text className="text-body text-ink">{item.clientName}</Text>
-        <Text className="text-stat text-green mt-1">
+        <Text className="text-2xl text-muted-foreground mt-1">
           {formatCurrency(item.total)}
         </Text>
       </View>
@@ -138,17 +141,17 @@ const NewQuoteScreen = () => {
   );
 
   return (
-    <View className="flex-1 bg-canvas">
+    <View className="flex-1 bg-canvas ">
       {/* Header - Fluz style compact navigation */}
-      <View className=" px-6 py-4 flex-row items-center justify-between ">
+      <View className=" px-4 py-4 flex-row items-center justify-between mt-10">
         <Text className="text-heading text-muted-foreground">Quotes</Text>
         <AnimatedPressable
           onPress={handleCreateNewQuote}
           springConfig={SPRING_CONFIG.gentle}
-          className="flex-row items-center gap-2 bg-linear-to-r from-button-blue via-periwinkle to-green px-4 py-2 rounded-full"
+          className="flex-row items-center gap-2 bg-linear-to-r from-charcoal via-muted-foreground to-muted-inverse px-4 py-2 rounded-full shadow-md shadow-action-ink"
         >
           <Icon name="add-outline" size={18} color="#fff" />
-          <Text className="text-button text-white">New Quote</Text>
+          <Text className="text-md text-white">New Quote</Text>
         </AnimatedPressable>
       </View>
 
@@ -170,7 +173,7 @@ const NewQuoteScreen = () => {
           data={quotes}
           renderItem={renderQuoteItem}
           keyExtractor={(item) => item.id}
-          contentContainerStyle={{ paddingHorizontal: 6, paddingBottom: 120 }}
+          contentContainerStyle={{ paddingHorizontal: 14, paddingBottom: 120 }}
           showsVerticalScrollIndicator={false}
           getItemLayout={(_, index) => ({
             length: 96,

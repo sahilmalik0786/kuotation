@@ -3,13 +3,7 @@ import { useAuth } from "@/context/AuthContext";
 import { quoteStorage } from "@/utils/quoteStorage";
 import { router, useLocalSearchParams } from "expo-router";
 import React, { useEffect, useState } from "react";
-import {
-  Alert,
-  Animated,
-  BackHandler,
-  Easing,
-  View
-} from "react-native";
+import { Alert, Animated, BackHandler, Easing, View } from "react-native";
 
 const NewQuoteEditScreen = () => {
   const { user } = useAuth();
@@ -135,13 +129,13 @@ const NewQuoteEditScreen = () => {
       }
       return (
         // Client NOT SELECTED state - exact match py-8 px-4
-        <View className="flex items-center justify-center py-8 px-4" key="not-selected">
+        <View
+          className="flex items-center justify-center py-8 px-4"
+          key="not-selected"
+        >
           {/* person-add-outline icon - size 48 */}
           <Animated.View
-            style={[
-              { width: 48, height: 48, borderRadius: 24 },
-              { opacity },
-            ]}
+            style={[{ width: 48, height: 48, borderRadius: 24 }, { opacity }]}
             className="bg-muted"
           />
           {/* First line of text - mt-3 px-6 */}
@@ -165,13 +159,13 @@ const NewQuoteEditScreen = () => {
     };
 
     return (
-      <View className="bg-background h-full" style={{ flex: 1 }}>
+      <View className="bg-canvas h-full" style={{ flex: 1 }}>
         {/* Header with Back Button - exact match */}
         <View className="flex-row items-center justify-between p-4 px-4">
           {/* Back button - 40x40 rounded-full bg-white shadow-sm */}
           <Animated.View
             style={[{ width: 40, height: 40, borderRadius: 50 }, { opacity }]}
-            className="bg-white shadow-sm"
+            className="bg-canvas shadow-sm"
           />
           {/* Centered title - flex-1 text-center */}
           <Animated.View
@@ -363,7 +357,7 @@ const NewQuoteEditScreen = () => {
   }
 
   return (
-    <View className="bg-background h-full" style={{ flex: 1 }}>
+    <View className="bg-canvas h-full" style={{ flex: 1 }}>
       <NewQuoteEditComponent
         initialData={initialData}
         onSaveDraft={async (

@@ -4,6 +4,7 @@ import { SCREEN_ANIMATIONS } from "@/lib/animations";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import React, { useEffect } from "react";
+import StatusBarSpacer from "@/components/StatusBarSpacer";
 
 SplashScreen.preventAutoHideAsync();
 
@@ -21,9 +22,10 @@ const AppContent = () => {
   return (
     <Stack
       screenOptions={{
-        statusBarStyle: "light",
-        statusBarBackgroundColor: "#d04f99",
+        statusBarStyle: "dark",
+        statusBarBackgroundColor: "white",
         headerShown: false,
+
         // Smooth card-style transitions for auth flow
         animation: SCREEN_ANIMATIONS.card.animation,
         animationDuration: SCREEN_ANIMATIONS.card.animationDuration,
@@ -32,9 +34,16 @@ const AppContent = () => {
       {user ? (
         <Stack.Screen name="(tabs)" options={{ animation: "none" }} />
       ) : (
-        <Stack.Screen name="auth/login" options={{ animation: "none" }} />
+        <Stack.Screen
+          name="auth/login"
+          options={{
+            animation: SCREEN_ANIMATIONS.push.animation,
+            animationDuration: SCREEN_ANIMATIONS.push.animationDuration,
+          }}
+        />
       )}
       {/* Push screens with iOS-style animation (same as client screen) */}
+
       <Stack.Screen
         name="newQuoteEdit"
         options={{
@@ -49,6 +58,13 @@ const AppContent = () => {
           animationDuration: SCREEN_ANIMATIONS.push.animationDuration,
         }}
       />
+      <Stack.Screen
+        name="account"
+        options={{
+          animation: SCREEN_ANIMATIONS.push.animation,
+          animationDuration: SCREEN_ANIMATIONS.push.animationDuration,
+        }}
+      />
     </Stack>
   );
 };
@@ -56,6 +72,7 @@ const AppContent = () => {
 export default function RootLayout() {
   return (
     <AuthProvider>
+      <StatusBarSpacer />
       <AppContent />
     </AuthProvider>
   );

@@ -9,65 +9,65 @@
 :root {
   /* Fluz Color Palette - Light Theme (converted to oklch) */
   /* Brand Colors */
-  --color-ink: oklch(0.15 0.03 20);           /* #1a0000 - Oxblood ink */
-  --color-footer-blue: oklch(0.72 0.15 250);  /* #98bbf4 - Sign-off blue */
-  --color-cream: oklch(0.99 0.01 340);        /* #fff9fe - Pink white */
+  --color-ink: oklch(0.15 0.03 20); /* #1a0000 - Oxblood ink */
+  --color-footer-blue: oklch(0.72 0.15 250); /* #98bbf4 - Sign-off blue */
+  --color-cream: oklch(0.99 0.01 340); /* #fff9fe - Pink white */
 
   /* Accent Colors */
-  --color-green: oklch(0.68 0.18 145);        /* #21ba4c - Fresh green */
-  --color-button-blue: oklch(0.75 0.12 240);  /* #82beff - Action blue */
-  --color-sky: oklch(0.78 0.1 240);           /* #7db4f4 - Sky blue */
-  --color-periwinkle: oklch(0.8 0.09 255);    /* #93b4f6 - Blue lavender */
-  --color-button-mint: oklch(0.72 0.12 160);  /* #5bb89a - Action mint */
-  --color-lavender: oklch(0.8 0.08 260);      /* #a6b4f7 - Lavender */
-  --color-seafoam: oklch(0.72 0.1 175);       /* #68b8ab - Seafoam */
+  --color-green: oklch(0.68 0.18 145); /* #21ba4c - Fresh green */
+  --color-button-blue: oklch(0.75 0.12 240); /* #82beff - Action blue */
+  --color-sky: oklch(0.78 0.1 240); /* #7db4f4 - Sky blue */
+  --color-periwinkle: oklch(0.8 0.09 255); /* #93b4f6 - Blue lavender */
+  --color-button-mint: oklch(0.72 0.12 160); /* #5bb89a - Action mint */
+  --color-lavender: oklch(0.8 0.08 260); /* #a6b4f7 - Lavender */
+  --color-seafoam: oklch(0.72 0.1 175); /* #68b8ab - Seafoam */
   --color-proof-purple: oklch(0.75 0.18 290); /* #bb80ff - Proof purple */
-  --color-proof-gold: oklch(0.75 0.1 80);     /* #d9a46b - Proof gold */
+  --color-proof-gold: oklch(0.75 0.1 80); /* #d9a46b - Proof gold */
 
   /* Neutral Colors */
-  --color-action-ink: oklch(0.12 0.02 20);    /* #170100 - Button ink */
-  --color-action-text: oklch(0.15 0 0);       /* #000000 - Pale action text */
-  --color-charcoal: oklch(0.18 0.015 30);     /* #221919 - Warm charcoal */
-  --color-table-top: oklch(0.2 0.015 30);     /* #262221 - Table charcoal */
-  --color-rule: oklch(0.3 0.01 30);           /* #3a3a3a - Dark table edge */
-  --color-table-bottom: oklch(0.35 0.02 30);  /* #564743 - Table brown */
-  --color-muted: oklch(0.4 0.01 30);          /* #514f4c - Warm secondary text */
-  --color-muted-inverse: oklch(0.7 0.01 40);  /* #aeaea6 - Soft inverse gray */
-  --color-stone-shade: oklch(0.8 0.02 40);    /* #d1c9c1 - Stone shade */
-  --color-stone: oklch(0.85 0.02 40);         /* #e2dbd4 - Warm stone */
-  --color-nav-text: oklch(0.9 0.005 0);       /* #e3e3e3 - Navigation gray */
-  --color-inverse: oklch(0.92 0.005 0);       /* #eaeaea - Inverse off-white */
-  --color-canvas: oklch(0.94 0.005 60);       /* #ededec - Warm light gray */
-  --color-shell: oklch(0.95 0.002 0);         /* #f2f2f2 - Shell gray */
-  --color-white: oklch(1 0 0);                /* #ffffff - White */
-  --color-lilac-card: oklch(0.9 0.03 320);    /* #e9e2e7 - Dusty lilac */
+  --color-action-ink: oklch(0.12 0.02 20); /* #170100 - Button ink */
+  --color-action-text: oklch(0.15 0 0); /* #000000 - Pale action text */
+  --color-charcoal: oklch(0.18 0.015 30); /* #221919 - Warm charcoal */
+  --color-table-top: oklch(0.2 0.015 30); /* #262221 - Table charcoal */
+  --color-rule: oklch(0.3 0.01 30); /* #3a3a3a - Dark table edge */
+  --color-table-bottom: oklch(0.35 0.02 30); /* #564743 - Table brown */
+  --color-muted: oklch(0.4 0.01 30); /* #514f4c - Warm secondary text */
+  --color-muted-inverse: oklch(0.7 0.01 40); /* #aeaea6 - Soft inverse gray */
+  --color-stone-shade: oklch(0.8 0.02 40); /* #d1c9c1 - Stone shade */
+  --color-stone: oklch(0.85 0.02 40); /* #e2dbd4 - Warm stone */
+  --color-nav-text: oklch(0.9 0.005 0); /* #e3e3e3 - Navigation gray */
+  --color-inverse: oklch(0.92 0.005 0); /* #eaeaea - Inverse off-white */
+  --color-canvas: oklch(0.94 0.005 60); /* #ededec - Warm light gray */
+  --color-shell: oklch(0.95 0.002 0); /* #f2f2f2 - Shell gray */
+  --color-white: oklch(1 0 0); /* #ffffff - White */
+  --color-lilac-card: oklch(0.9 0.03 320); /* #e9e2e7 - Dusty lilac */
 
   /* Semantic color mappings for the app */
-  --background: var(--color-canvas);           /* #ededec - Default marketing canvas */
-  --foreground: var(--color-ink);              /* #1a0000 - Primary dark text */
-  --card: var(--color-white);                  /* #ffffff - Card surface */
-  --card-foreground: var(--color-ink);         /* #1a0000 */
-  --popover: var(--color-white);               /* #ffffff */
-  --popover-foreground: var(--color-ink);      /* #1a0000 */
-  --primary: var(--color-action-ink);          /* #170100 - Dark pill actions */
-  --primary-foreground: var(--color-cream);    /* #fff9fe - Text on dark actions */
-  --secondary: var(--color-stone);             /* #e2dbd4 - Feature stage fill */
-  --secondary-foreground: var(--color-ink);    /* #1a0000 */
-  --muted: var(--color-canvas);                /* #ededec */
-  --muted-foreground: var(--color-muted);      /* #514f4c */
-  --accent: var(--color-green);                /* #21ba4c - Fresh green accent */
-  --accent-foreground: var(--color-white);     /* #ffffff */
-  --destructive: oklch(0.6 0.22 20);           /* Derived from proof purple/red */
+  --background: var(--color-canvas); /* #ededec - Default marketing canvas */
+  --foreground: var(--color-ink); /* #1a0000 - Primary dark text */
+  --card: var(--color-white); /* #ffffff - Card surface */
+  --card-foreground: var(--color-ink); /* #1a0000 */
+  --popover: var(--color-white); /* #ffffff */
+  --popover-foreground: var(--color-ink); /* #1a0000 */
+  --primary: var(--color-action-ink); /* #170100 - Dark pill actions */
+  --primary-foreground: var(--color-cream); /* #fff9fe - Text on dark actions */
+  --secondary: var(--color-stone); /* #e2dbd4 - Feature stage fill */
+  --secondary-foreground: var(--color-ink); /* #1a0000 */
+  --muted: var(--color-canvas); /* #ededec */
+  --muted-foreground: var(--color-muted); /* #514f4c */
+  --accent: var(--color-green); /* #21ba4c - Fresh green accent */
+  --accent-foreground: var(--color-white); /* #ffffff */
+  --destructive: oklch(0.6 0.22 20); /* Derived from proof purple/red */
   --destructive-foreground: var(--color-white);
-  --border: var(--color-stone-shade);          /* #d1c9c1 */
-  --input: var(--color-stone-shade);           /* #d1c9c1 */
-  --ring: var(--color-action-ink);             /* #170100 */
+  --border: var(--color-stone-shade); /* #d1c9c1 */
+  --input: var(--color-stone-shade); /* #d1c9c1 */
+  --ring: var(--color-action-ink); /* #170100 */
   --chart-1: var(--color-green);
   --chart-2: var(--color-button-blue);
   --chart-3: var(--color-proof-gold);
   --chart-4: var(--color-proof-purple);
   --chart-5: var(--color-lavender);
-  --sidebar: var(--color-charcoal);            /* #221919 - Dark nav background */
+  --sidebar: var(--color-charcoal); /* #221919 - Dark nav background */
   --sidebar-foreground: var(--color-nav-text); /* #e3e3e3 */
   --sidebar-primary: var(--color-footer-blue); /* #98bbf4 */
   --sidebar-primary-foreground: var(--color-ink);
@@ -76,10 +76,10 @@
   --sidebar-border: var(--color-rule);
   --sidebar-ring: var(--color-footer-blue);
 
-  /* Fonts - Mobile-friendly */
-  --font-sans: "DM Sans", "Inter", system-ui, sans-serif;
-  --font-serif: "Barlow Condensed", "DM Sans", sans-serif;
-  --font-mono: "Manrope", "Inter", monospace;
+  /* Fonts - Mobile-friendly (system-ui first to avoid crashes when custom fonts not loaded) */
+  --font-sans: system-ui, "DM Sans", "Inter", sans-serif;
+  --font-serif: system-ui, "Barlow Condensed", "DM Sans", sans-serif;
+  --font-mono: system-ui, "Manrope", "Inter", monospace;
 
   --radius: 0.5rem;
   --shadow-x: 0px;
@@ -113,7 +113,7 @@
 .dark {
   /* Fluz Color Palette - Dark Theme (converted to oklch) */
   /* Brand Colors */
-  --color-ink: oklch(0.95 0.01 340);          /* Light version for dark mode */
+  --color-ink: oklch(0.95 0.01 340); /* Light version for dark mode */
   --color-footer-blue: oklch(0.68 0.15 250);
   --color-cream: oklch(0.15 0.02 20);
 
@@ -131,39 +131,39 @@
   /* Neutral Colors */
   --color-action-ink: oklch(0.92 0.01 340);
   --color-action-text: oklch(0.95 0 0);
-  --color-charcoal: oklch(0.18 0.015 30);     /* #221919 - Warm charcoal */
+  --color-charcoal: oklch(0.18 0.015 30); /* #221919 - Warm charcoal */
   --color-table-top: oklch(0.2 0.015 30);
   --color-rule: oklch(0.3 0.01 30);
   --color-table-bottom: oklch(0.35 0.02 30);
-  --color-muted: oklch(0.65 0.01 40);         /* #aeaea6 - Soft inverse gray */
-  --color-muted-inverse: oklch(0.4 0.01 30);  /* #514f4c */
+  --color-muted: oklch(0.65 0.01 40); /* #aeaea6 - Soft inverse gray */
+  --color-muted-inverse: oklch(0.4 0.01 30); /* #514f4c */
   --color-stone-shade: oklch(0.35 0.02 40);
   --color-stone: oklch(0.3 0.02 40);
   --color-nav-text: oklch(0.9 0.005 0);
   --color-inverse: oklch(0.92 0.005 0);
-  --color-canvas: oklch(0.18 0.015 30);       /* Dark charcoal background */
+  --color-canvas: oklch(0.18 0.015 30); /* Dark charcoal background */
   --color-shell: oklch(0.15 0.01 30);
   --color-white: oklch(1 0 0);
   --color-lilac-card: oklch(0.25 0.03 320);
 
   /* Semantic color mappings for dark mode */
-  --background: var(--color-charcoal);         /* #221919 - Dark chapter background */
-  --foreground: var(--color-nav-text);         /* #e3e3e3 - Light text on dark */
-  --card: var(--color-table-top);              /* #262221 - Elevated surface */
+  --background: var(--color-charcoal); /* #221919 - Dark chapter background */
+  --foreground: var(--color-nav-text); /* #e3e3e3 - Light text on dark */
+  --card: var(--color-table-top); /* #262221 - Elevated surface */
   --card-foreground: var(--color-nav-text);
   --popover: var(--color-table-top);
   --popover-foreground: var(--color-nav-text);
-  --primary: var(--color-cream);               /* Light pill actions */
+  --primary: var(--color-cream); /* Light pill actions */
   --primary-foreground: var(--color-charcoal);
-  --secondary: var(--color-stone);             /* Dark stone */
+  --secondary: var(--color-stone); /* Dark stone */
   --secondary-foreground: var(--color-nav-text);
   --muted: var(--color-charcoal);
-  --muted-foreground: var(--color-muted);      /* #aeaea6 */
+  --muted-foreground: var(--color-muted); /* #aeaea6 */
   --accent: var(--color-green);
   --accent-foreground: var(--color-charcoal);
   --destructive: oklch(0.65 0.22 20);
   --destructive-foreground: var(--color-white);
-  --border: var(--color-rule);                 /* #3a3a3a */
+  --border: var(--color-rule); /* #3a3a3a */
   --input: var(--color-rule);
   --ring: var(--color-footer-blue);
   --chart-1: var(--color-green);
@@ -194,20 +194,15 @@
   --shadow-2xs: 0px 1px 2px 0px oklch(0 0 0 / 0.1);
   --shadow-xs: 0px 1px 3px 0px oklch(0 0 0 / 0.15);
   --shadow-sm:
-    0px 1px 2px 0px oklch(0 0 0 / 0.1),
-    0px 1px 3px -1px oklch(0 0 0 / 0.15);
+    0px 1px 2px 0px oklch(0 0 0 / 0.1), 0px 1px 3px -1px oklch(0 0 0 / 0.15);
   --shadow:
-    0px 2px 8px 0px oklch(0 0 0 / 0.15),
-    0px 1px 4px -1px oklch(0 0 0 / 0.2);
+    0px 2px 8px 0px oklch(0 0 0 / 0.15), 0px 1px 4px -1px oklch(0 0 0 / 0.2);
   --shadow-md:
-    0px 4px 12px 0px oklch(0 0 0 / 0.2),
-    0px 2px 8px -2px oklch(0 0 0 / 0.25);
+    0px 4px 12px 0px oklch(0 0 0 / 0.2), 0px 2px 8px -2px oklch(0 0 0 / 0.25);
   --shadow-lg:
-    0px 8px 20px 0px oklch(0 0 0 / 0.25),
-    0px 4px 16px -4px oklch(0 0 0 / 0.3);
+    0px 8px 20px 0px oklch(0 0 0 / 0.25), 0px 4px 16px -4px oklch(0 0 0 / 0.3);
   --shadow-xl:
-    0px 12px 28px 0px oklch(0 0 0 / 0.3),
-    0px 8px 24px -8px oklch(0 0 0 / 0.35);
+    0px 12px 28px 0px oklch(0 0 0 / 0.3), 0px 8px 24px -8px oklch(0 0 0 / 0.35);
   --shadow-2xl: 0px 16px 40px 0px oklch(0 0 0 / 0.4);
 }
 
@@ -327,7 +322,7 @@
   }
 
   .btn-gradient-nav {
-    @apply bg-gradient-to-r from-button-blue via-periwinkle via-50% to-green;
+    @apply bg-linear-to-r from-button-blue via-periwinkle via-50% to-green;
     @apply text-white px-4 py-2 rounded-full font-sans font-semibold text-sm;
     @apply transition-[filter] duration-200;
   }
@@ -352,12 +347,12 @@
 
   /* Fluz-style audience card */
   .audience-card {
-    @apply bg-gradient-to-b from-stone to-stone-shade rounded-xl overflow-hidden relative;
+    @apply bg-background rounded-xl overflow-hidden relative;
   }
 
   /* Fluz-style comparison panel */
   .comparison-panel {
-    @apply bg-gradient-to-b from-table-top to-table-bottom border border-rule rounded-2xl overflow-hidden;
+    @apply bg-linear-to-b from-table-top to-table-bottom border border-rule rounded-2xl overflow-hidden;
   }
 
   /* Fluz-style principle card */
@@ -367,7 +362,7 @@
 
   /* Fluz-style bright proof card */
   .proof-card {
-    @apply bg-gradient-to-t from-proof-purple via-50% to-proof-gold rounded-2xl -rotate-3;
+    @apply bg-linear-to-t from-proof-purple via-50% to-proof-gold rounded-2xl -rotate-3;
   }
 
   /* Fluz-style footer */

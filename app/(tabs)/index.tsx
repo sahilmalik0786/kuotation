@@ -1,14 +1,18 @@
 import ActivityCard from "@/components/ActivityCard";
-import BigCard from "@/components/BigCard";
-import Greetings from "@/components/Greetings";
+import { QuotationHero } from "@/components/HomeHero";
 import { OpacityPressable } from "@/components/Pressable";
 import { useAuth } from "@/context/AuthContext";
-import { formatCurrency } from "@/utils/formatters";
 import { quoteStorage, SavedQuote } from "@/utils/quoteStorage";
 import Icon from "@react-native-vector-icons/ionicons";
 import { router, useFocusEffect } from "expo-router";
 import React, { useCallback, useState } from "react";
-import { FlatList, Text, UIManager, View } from "react-native";
+import {
+  FlatList,
+  Text,
+  TouchableOpacity,
+  UIManager,
+  View,
+} from "react-native";
 
 // Enable layout animations for FlatList
 if (UIManager.setLayoutAnimationEnabledExperimental) {
@@ -16,7 +20,7 @@ if (UIManager.setLayoutAnimationEnabledExperimental) {
 }
 
 const footer = () => {
-  return <View className="min-h-80" />;
+  return <View className="min-h-60" />;
 };
 
 export default function Index() {
@@ -57,51 +61,65 @@ export default function Index() {
 
   const renderHeader = () => (
     <View className="pb-2">
-      {/* Navbar at top - only on index screen */}
-      {/* 
-      <Navbar /> */}
-
-      <Greetings />
-
+      <QuotationHero
+        greeting="Good Morning,"
+        username={user?.email?.trim()}
+        tagline="Let's turn your ideas into professional quotations."
+      />
+      <View className="px-5 pt-2">
+        <TouchableOpacity
+          activeOpacity={0.85}
+          className="flex-row items-center justify-between rounded-2xl bg-linear-to-r from-charcoal via-muted-foreground to-muted-inverse px-5 py-4 shadow-sm mb-6"
+        >
+          <View>
+            <Text className="font-quicksand-bold text-[16px] text-white">
+              Create New Quotation
+            </Text>
+            <Text className="font-quicksand-medium text-[12.5px] text-stone-300 mt-0.5">
+              Add line items, taxes, and share PDF
+            </Text>
+          </View>
+          <View className="h-9 w-9 items-center justify-center rounded-xl bg-[#4CA86B]">
+            <Text className="text-[20px] font-bold text-white">+</Text>
+          </View>
+        </TouchableOpacity>
+      </View>
       {/* Stats Cards - Fluz style audience cards */}
-      <View className="flex-row gap-4 mb-6">
-        <BigCard
-          title="Total Revenue"
-          value={formatCurrency(totalRevenue)}
-          icon="cash"
-          variant="green"
-        />
+      {/* <View className="flex-row gap-4 mb-6">
         <BigCard
           title="Total Quotes"
           value={quotes.length.toString()}
           icon="document"
           variant="blue"
+          classname=""
         />
-      </View>
-      <View className="flex-row gap-4 mb-6">
+      </View> */}
+      {/* <View className="flex-row gap-4 mb-6">
         <BigCard
           title="Drafts"
           value={draftCount.toString()}
           icon="document-text"
           variant="amber"
+          classname=""
         />
         <BigCard
           title="Sent"
           value={sentCount.toString()}
           icon="send"
           variant="mint"
+          classname=""
         />
-      </View>
+      </View> */}
 
       {/* Recent Activity Header */}
-      <View className="flex-row justify-between items-center mb-4">
+      <View className="flex-row justify-between items-center mb-4 px-4">
         <Text className="text-xl text-ink">Recent Quotes</Text>
         <OpacityPressable
           onPress={() => router.push("/newQuote")}
           activeOpacity={0.8}
           className="flex-row items-center gap-2"
         >
-          <Text className="text-button text-green">View All</Text>
+          <Text className="text-md text-muted-foreground">View All</Text>
           <Icon name="arrow-forward" size={18} color="#21ba4c" />
         </OpacityPressable>
       </View>
@@ -133,9 +151,9 @@ export default function Index() {
   const ItemSeparator = () => <View style={{ height: 16 }} />;
 
   return (
-    <View className="flex-1 bg-canvas">
+    <View className="flex-1 bg-canvas ">
       {loading ? (
-        <View className="flex-1 items-center justify-center">
+        <View className="flex-1  items-center justify-center">
           <Text className="text-body text-muted">Loading...</Text>
         </View>
       ) : (
@@ -153,7 +171,7 @@ export default function Index() {
             />
           )}
           keyExtractor={(item) => item.id}
-          contentContainerStyle={{ paddingHorizontal: 14, paddingBottom: 20 }}
+          contentContainerStyle={{ paddingHorizontal: 14, paddingBottom: 10 }}
           showsVerticalScrollIndicator={false}
           ListHeaderComponent={renderHeader}
           ListFooterComponent={footer}

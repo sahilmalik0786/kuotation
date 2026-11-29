@@ -1,29 +1,32 @@
 import item from "@/assets/Icons/Bullet List.png";
-import addIcon from "@/assets/Icons/add-box-line.png";
+import { useAuth } from "@/context/AuthContext";
+import { Client, clientStorage } from "@/utils/clientStorage";
+import {
+  generateQuotePDF,
+  QuoteData,
+  QuoteItem,
+} from "@/utils/generateQuotePDF";
+import { quoteStorage } from "@/utils/quoteStorage";
 import Icon from "@react-native-vector-icons/ionicons";
 import { router } from "expo-router";
-import React, { useEffect, useMemo, useState, useCallback } from "react";
+import * as Sharing from "expo-sharing";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
+  ActivityIndicator,
   Alert,
   Image,
+  Modal,
+  Platform,
   ScrollView,
+  StyleSheet,
   Text,
   TextInput,
+  ToastAndroid,
   TouchableOpacity,
   View,
-  Modal,
-  ActivityIndicator,
-  StyleSheet,
-  Platform,
-  ToastAndroid,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import LineItem from "./LineItem";
-import { clientStorage, Client } from "@/utils/clientStorage";
-import { quoteStorage } from "@/utils/quoteStorage";
-import { generateQuotePDF, QuoteData, QuoteItem } from "@/utils/generateQuotePDF";
-import * as Sharing from 'expo-sharing';
-import { useAuth } from "@/context/AuthContext";
 
 interface LineItemData {
   id: number;
@@ -83,7 +86,12 @@ const NewQuoteEdit = ({ initialData, onSaveDraft }: NewQuoteEditProps) => {
       setClientPhone(initialData.clientPhone);
       setClientAddress(initialData.clientAddress);
       // If we have initial client data, consider client as selected
-      if (initialData.clientName || initialData.clientEmail || initialData.clientPhone || initialData.clientAddress) {
+      if (
+        initialData.clientName ||
+        initialData.clientEmail ||
+        initialData.clientPhone ||
+        initialData.clientAddress
+      ) {
         setClientSelected(true);
       }
       if (initialData.clientId) {
@@ -108,7 +116,7 @@ const NewQuoteEdit = ({ initialData, onSaveDraft }: NewQuoteEditProps) => {
       const clients = await clientStorage.getAll(user.id);
       setSavedClients(clients);
     } catch (error) {
-      console.error('Error loading clients:', error);
+      console.error("Error loading clients:", error);
     } finally {
       setLoadingClients(false);
     }
@@ -202,7 +210,10 @@ const NewQuoteEdit = ({ initialData, onSaveDraft }: NewQuoteEditProps) => {
   // Handle Send Quote - use share sheet directly with current client details
   const handleSendQuote = async () => {
     if (!clientName.trim()) {
-      Alert.alert("Missing Information", "Please enter client name before sending.");
+      Alert.alert(
+        "Missing Information",
+        "Please enter client name before sending.",
+      );
       return;
     }
 
@@ -213,15 +224,18 @@ const NewQuoteEdit = ({ initialData, onSaveDraft }: NewQuoteEditProps) => {
 
     const validItems = lineItems.filter((item) => item.qty && item.rate);
     if (validItems.length === 0) {
-      Alert.alert("Missing Information", "Please add at least one line item with quantity and rate.");
+      Alert.alert(
+        "Missing Information",
+        "Please add at least one line item with quantity and rate.",
+      );
       return;
     }
 
     setGeneratingPDF(true);
 
     try {
-      const items: QuoteItem[] = validItems.map(item => ({
-        description: item.description || 'Line Item',
+      const items: QuoteItem[] = validItems.map((item) => ({
+        description: item.description || "Line Item",
         qty: parseFloat(item.qty) || 0,
         rate: parseFloat(item.rate) || 0,
         amount: parseFloat(item.amount) || 0,
@@ -229,10 +243,10 @@ const NewQuoteEdit = ({ initialData, onSaveDraft }: NewQuoteEditProps) => {
 
       const subtotal = items.reduce((sum, item) => sum + item.amount, 0);
       const quoteNumber = `QT-${new Date().getFullYear()}-${String(Date.now()).slice(-6)}`;
-      const date = new Date().toLocaleDateString('en-IN', {
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric',
+      const date = new Date().toLocaleDateString("en-IN", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
       });
 
       // Save quote to database with "sent" status
@@ -247,15 +261,15 @@ const NewQuoteEdit = ({ initialData, onSaveDraft }: NewQuoteEditProps) => {
         items,
         subtotal,
         total: subtotal,
-        companyName: 'Kuotation',
-        companyEmail: 'hello@kuotation.app',
-        companyPhone: '+1 (555) 000-0000',
-        companyAddress: '123 Business Ave, Suite 100, New York, NY 10001',
-        status: 'sent' as const,
+        companyName: "Kuotation",
+        companyEmail: "hello@kuotation.app",
+        companyPhone: "+1 (555) 000-0000",
+        companyAddress: "123 Business Ave, Suite 100, New York, NY 10001",
+        status: "sent" as const,
       };
 
       const savedQuote = await quoteStorage.save(user.id, quoteToSave);
-      console.log('Quote saved with sent status:', savedQuote.id);
+      console.log("Quote saved with sent status:", savedQuote.id);
 
       // Generate PDF (QuoteData doesn't include status)
       const quoteData: QuoteData = {
@@ -274,24 +288,24 @@ const NewQuoteEdit = ({ initialData, onSaveDraft }: NewQuoteEditProps) => {
         companyAddress: quoteToSave.companyAddress,
       };
       const pdfUri = await generateQuotePDF(quoteData);
-      console.log('PDF generated at:', pdfUri);
+      console.log("PDF generated at:", pdfUri);
 
       // Open system share sheet - PDF auto-attaches when user selects WhatsApp
       await Sharing.shareAsync(pdfUri, {
-        mimeType: 'application/pdf',
+        mimeType: "application/pdf",
         dialogTitle: `Send Quote to ${clientName}`,
-        UTI: 'com.adobe.pdf',
+        UTI: "com.adobe.pdf",
       });
 
       // Navigate back to quotes screen after successful send
       router.back();
 
-      if (Platform.OS === 'android') {
-        ToastAndroid.show('Quote sent successfully!', ToastAndroid.SHORT);
+      if (Platform.OS === "android") {
+        ToastAndroid.show("Quote sent successfully!", ToastAndroid.SHORT);
       }
     } catch (error) {
-      console.error('Error sending quote:', error);
-      Alert.alert('Error', 'Failed to send the quote. Please try again.');
+      console.error("Error sending quote:", error);
+      Alert.alert("Error", "Failed to send the quote. Please try again.");
     } finally {
       setGeneratingPDF(false);
     }
@@ -300,9 +314,9 @@ const NewQuoteEdit = ({ initialData, onSaveDraft }: NewQuoteEditProps) => {
   // Fill client details from selected client
   const handleClientSelect = (client: Client) => {
     setClientName(client.name);
-    setClientEmail(client.email || '');
-    setClientPhone(client.phone || '');
-    setClientAddress(client.address || '');
+    setClientEmail(client.email || "");
+    setClientPhone(client.phone || "");
+    setClientAddress(client.address || "");
     setSelectedClientId(client.id);
     setClientSelected(true);
     setShowClientPicker(false);
@@ -341,7 +355,9 @@ const NewQuoteEdit = ({ initialData, onSaveDraft }: NewQuoteEditProps) => {
               className="flex-row items-center gap-1 px-3 py-1.5 bg-primary/10 rounded-xl active-opacity-80"
             >
               <Icon name="people-outline" size={16} color="#bb80ff" />
-              <Text className="text-sm font-medium text-primary">Select Client</Text>
+              <Text className="text-sm font-medium text-primary">
+                Select Client
+              </Text>
             </TouchableOpacity>
           </View>
           {clientSelected && (
@@ -380,14 +396,15 @@ const NewQuoteEdit = ({ initialData, onSaveDraft }: NewQuoteEditProps) => {
             <View className="flex items-center justify-center py-8 px-4">
               <Icon name="person-add-outline" size={48} color="#aeaea6" />
               <Text className="text-center text-muted-foreground mt-3 px-6">
-                Tap "Select Client" to choose from your saved clients and auto-fill details
+                Tap "Select Client" to choose from your saved clients and
+                auto-fill details
               </Text>
             </View>
           )}
         </View>
 
         {/* Line Items Section */}
-        <View className="w-full bg-primary-foreground p-2 mt-3 flex gap-3 rounded-3xl ">
+        <View className="w-full bg-white p-2 mt-3 flex gap-3 rounded-3xl ">
           <View className="flex-row w-full items-center pl-4">
             <Image source={item} resizeMode="contain" className="size-5 " />
             <Text className="text-lg"> Line Items </Text>
@@ -411,20 +428,21 @@ const NewQuoteEdit = ({ initialData, onSaveDraft }: NewQuoteEditProps) => {
           {/* Add Button */}
           <TouchableOpacity
             onPress={addLineItem}
-            className="w-full flex-row items-center justify-center gap-2 p-3 bg-accent-foreground/10 border-2 border-dashed border-accent-foreground rounded-xl mt-2"
+            className="w-10/12 flex-row items-center self-center justify-center gap-2 p-3 bg-accent-foreground/10 border-2 border-dashed border-shade-stone rounded-xl mt-2"
             activeOpacity={0.8}
           >
-            <Image source={addIcon} resizeMode="contain" className="size-5" />
-            <Text className="text-lg font-medium text-accent-foreground">
+            {/* <Image source={addIcon} resizeMode="contain" className="size-5" /> */}
+            <Icon name="add-circle-outline" size={18} color="#bb80ff" />
+            <Text className="text-lg font-medium text-muted-inverse">
               Add Line Item
             </Text>
           </TouchableOpacity>
         </View>
 
         {/* Total Quote Card */}
-        <View className="w-full bg-primary-foreground p-4 mt-3 mb-8 flex gap-3 rounded-3xl border border-primary">
+        <View className="w-full bg-white p-4 mt-3 mb-8 flex gap-3 rounded-3xl border border-shell">
           <View className="flex-row items-center justify-between">
-            <Text className="text-xl font-bold text-accent-foreground">
+            <Text className="text-xl font-bold text-muted-inverse w-full">
               Quote Total
             </Text>
           </View>
@@ -437,11 +455,11 @@ const NewQuoteEdit = ({ initialData, onSaveDraft }: NewQuoteEditProps) => {
               </Text>
             </View>
 
-            <View className="flex-row justify-between items-center p-2 bg-background rounded-xl border-t border-border">
-              <Text className="text-xl font-bold text-accent-foreground">
+            <View className="flex-row justify-between items-center p-2 bg-background rounded-xl border border-border">
+              <Text className="text-xl font-bold text-muted-foreground">
                 Total
               </Text>
-              <Text className="text-xl font-bold text-accent-foreground">
+              <Text className="text-xl font-bold text-muted-foreground">
                 ₹{totalAmount.toFixed(2)}
               </Text>
             </View>
@@ -451,9 +469,9 @@ const NewQuoteEdit = ({ initialData, onSaveDraft }: NewQuoteEditProps) => {
           <View className="flex-row gap-3 mt-4">
             <TouchableOpacity
               onPress={handleSaveDraft}
-              className="flex-1 flex-row items-center justify-center gap-2 p-3 bg-accent-foreground rounded-xl active-opacity-80"
+              className="flex-1 flex-row items-center justify-center gap-2 p-3 bg-accent-foreground rounded-xl active-opacity-80 border border-shade-stone"
             >
-              <Text className="text-lg font-semibold text-primary-foreground">
+              <Text className="text-lg font-semibold text-muted-inverse">
                 Save Draft
               </Text>
             </TouchableOpacity>
@@ -500,7 +518,12 @@ const NewQuoteEdit = ({ initialData, onSaveDraft }: NewQuoteEditProps) => {
               </View>
             ) : savedClients.length === 0 ? (
               <View style={styles.emptyState}>
-                <Icon name="person-add-outline" size={64} color="#aeaea6" style={styles.emptyIcon} />
+                <Icon
+                  name="person-add-outline"
+                  size={64}
+                  color="#aeaea6"
+                  style={styles.emptyIcon}
+                />
                 <Text style={styles.emptyTitle}>No Clients Saved</Text>
                 <Text style={styles.emptyMessage}>
                   Add clients from your contacts to quickly fill client details.
@@ -508,7 +531,7 @@ const NewQuoteEdit = ({ initialData, onSaveDraft }: NewQuoteEditProps) => {
                 <TouchableOpacity
                   onPress={() => {
                     setShowClientPicker(false);
-                    router.push('/clients');
+                    router.push("/clients");
                   }}
                   style={styles.addClientButton}
                 >
@@ -526,25 +549,47 @@ const NewQuoteEdit = ({ initialData, onSaveDraft }: NewQuoteEditProps) => {
                   >
                     <View style={styles.clientAvatar}>
                       {client.avatar ? (
-                        <Image source={{ uri: client.avatar }} style={styles.avatarImage} resizeMode="cover" />
+                        <Image
+                          source={{ uri: client.avatar }}
+                          style={styles.avatarImage}
+                          resizeMode="cover"
+                        />
                       ) : (
-                        <Text style={styles.avatarInitial}>{client.name.charAt(0).toUpperCase()}</Text>
+                        <Text style={styles.avatarInitial}>
+                          {client.name.charAt(0).toUpperCase()}
+                        </Text>
                       )}
                     </View>
                     <View style={styles.clientInfo}>
                       <Text style={styles.clientName}>{client.name}</Text>
-                      {client.company && <Text style={styles.clientCompany}>{client.company}</Text>}
+                      {client.company && (
+                        <Text style={styles.clientCompany}>
+                          {client.company}
+                        </Text>
+                      )}
                       <View style={styles.clientDetails}>
                         {client.phone && (
                           <View style={styles.detailRow}>
-                            <Icon name="call-outline" size={14} color="#aeaea6" />
-                            <Text style={styles.clientDetail}>{client.phone}</Text>
+                            <Icon
+                              name="call-outline"
+                              size={14}
+                              color="#aeaea6"
+                            />
+                            <Text style={styles.clientDetail}>
+                              {client.phone}
+                            </Text>
                           </View>
                         )}
                         {client.email && (
                           <View style={styles.detailRow}>
-                            <Icon name="mail-outline" size={14} color="#aeaea6" />
-                            <Text style={styles.clientDetail}>{client.email}</Text>
+                            <Icon
+                              name="mail-outline"
+                              size={14}
+                              color="#aeaea6"
+                            />
+                            <Text style={styles.clientDetail}>
+                              {client.email}
+                            </Text>
                           </View>
                         )}
                       </View>
@@ -564,90 +609,90 @@ const NewQuoteEdit = ({ initialData, onSaveDraft }: NewQuoteEditProps) => {
 const styles = StyleSheet.create({
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    justifyContent: 'center',
+    backgroundColor: "rgba(0, 0, 0, 0.5)",
+    justifyContent: "center",
     padding: 20,
   },
   modalContainer: {
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     borderRadius: 20,
-    maxHeight: '85%',
-    width: '100%',
+    maxHeight: "85%",
+    width: "100%",
   },
   modalHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     padding: 20,
     borderBottomWidth: 1,
-    borderBottomColor: '#d1c9c1',
+    borderBottomColor: "#d1c9c1",
   },
   modalTitle: {
     fontSize: 20,
-    fontWeight: '700',
-    color: '#1a0000',
+    fontWeight: "700",
+    color: "#1a0000",
   },
   loadingContainer: {
     padding: 40,
-    alignItems: 'center',
+    alignItems: "center",
   },
   loadingText: {
     marginTop: 12,
-    color: '#514f4c',
+    color: "#514f4c",
     fontSize: 16,
   },
   emptyState: {
     padding: 40,
-    alignItems: 'center',
+    alignItems: "center",
   },
   emptyIcon: {
     marginBottom: 16,
   },
   emptyTitle: {
     fontSize: 18,
-    fontWeight: '600',
-    color: '#1a0000',
+    fontWeight: "600",
+    color: "#1a0000",
     marginBottom: 8,
-    textAlign: 'center',
+    textAlign: "center",
   },
   emptyMessage: {
-    color: '#514f4c',
-    textAlign: 'center',
+    color: "#514f4c",
+    textAlign: "center",
     marginBottom: 24,
     paddingHorizontal: 20,
   },
   addClientButton: {
-    backgroundColor: '#bb80ff',
+    backgroundColor: "#bb80ff",
     paddingHorizontal: 32,
     paddingVertical: 14,
     borderRadius: 12,
   },
   addClientButtonText: {
-    color: '#fff',
-    fontWeight: '600',
+    color: "#fff",
+    fontWeight: "600",
     fontSize: 16,
   },
   clientList: {
     maxHeight: 400,
   },
   clientItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 16,
     padding: 16,
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#d1c9c1',
+    borderColor: "#d1c9c1",
     marginBottom: 12,
   },
   clientAvatar: {
     width: 48,
     height: 48,
     borderRadius: 24,
-    backgroundColor: '#e9e2e7',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: "#e9e2e7",
+    alignItems: "center",
+    justifyContent: "center",
   },
   avatarImage: {
     width: 48,
@@ -656,8 +701,8 @@ const styles = StyleSheet.create({
   },
   avatarInitial: {
     fontSize: 18,
-    fontWeight: '700',
-    color: '#bb80ff',
+    fontWeight: "700",
+    color: "#bb80ff",
   },
   clientInfo: {
     flex: 1,
@@ -665,28 +710,28 @@ const styles = StyleSheet.create({
   },
   clientName: {
     fontSize: 16,
-    fontWeight: '600',
-    color: '#1a0000',
+    fontWeight: "600",
+    color: "#1a0000",
   },
   clientCompany: {
     fontSize: 13,
-    color: '#514f4c',
+    color: "#514f4c",
     marginTop: 2,
   },
   clientDetails: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
+    flexDirection: "row",
+    flexWrap: "wrap",
     gap: 12,
     marginTop: 6,
   },
   detailRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 4,
   },
   clientDetail: {
     fontSize: 13,
-    color: '#514f4c',
+    color: "#514f4c",
   },
 });
 

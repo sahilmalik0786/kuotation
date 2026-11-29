@@ -95,22 +95,22 @@ const ClientsScreen = () => {
   );
 
   return (
-    <View className="flex-1 bg-canvas">
+    <View className="flex-1 bg-canvas ">
       {/* Header - Fluz style compact navigation */}
-      <View className=" px-6 py-4 flex-row items-center justify-between ">
+      <View className=" px-4 py-4 flex-row items-center justify-between mt-10">
         <Text className="text-heading text-muted-foreground">Clients</Text>
         <AnimatedPressable
           onPress={handleAddFromContacts}
           springConfig={SPRING_CONFIG.gentle}
-          className="flex-row items-center gap-2 bg-linear-to-r from-button-blue via-periwinkle to-green px-4 py-2 rounded-full"
+          className="flex-row items-center gap-2 bg-linear-to-r from-charcoal via-muted-foreground to-muted-inverse px-4 py-2 rounded-full"
         >
           <Icon name="person-add-outline" size={16} color="#fff" />
-          <Text className="text-button text-white">Add Contact</Text>
+          <Text className="text-md text-white w-fit">Add Contact</Text>
         </AnimatedPressable>
       </View>
 
       {/* Search - Fluz style search capsule */}
-      <View className="px-6 py-4">
+      <View className="px-4 py-2 mb-3">
         <View className="relative">
           <Icon
             name="search"
@@ -122,7 +122,7 @@ const ClientsScreen = () => {
             placeholder="Search clients..."
             value={search}
             onChangeText={setSearch}
-            className="w-full pl-10 pr-4 py-3 bg-nav-text text-ink rounded-full placeholder:text-muted-inverse"
+            className="w-full pl-10 pr-4 py-3 bg-muted-inverse border border-shell text-ink rounded-full placeholder:text-muted-foreground"
           />
         </View>
       </View>
@@ -177,7 +177,7 @@ const ClientsScreen = () => {
             />
           )}
           keyExtractor={(item) => item.id}
-          contentContainerStyle={{ paddingHorizontal: 6, paddingBottom: 120 }}
+          contentContainerStyle={{ paddingHorizontal: 14, paddingBottom: 120 }}
           showsVerticalScrollIndicator={false}
           getItemLayout={(_, index) => ({
             length: 96,
