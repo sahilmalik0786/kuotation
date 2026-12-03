@@ -13,8 +13,9 @@ const StatusBarSpacer = () => {
 
   return (
     <View
-      className="w-full bg-canvas h-10"
+      className="w-full bg-background"
       style={{
+        height,
         position: "absolute",
         top: 0,
         left: 0,

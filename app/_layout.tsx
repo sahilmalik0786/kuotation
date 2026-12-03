@@ -1,14 +1,16 @@
+import StatusBarSpacer from "@/components/StatusBarSpacer";
 import { AuthProvider, useAuth } from "@/context/AuthContext";
+import { ThemeProvider, useTheme } from "@/context/ThemeContext";
 import "@/global.css";
 import { SCREEN_ANIMATIONS } from "@/lib/animations";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import React, { useEffect } from "react";
-import StatusBarSpacer from "@/components/StatusBarSpacer";
+import { View } from "react-native";
 
 SplashScreen.preventAutoHideAsync();
 
-const AppContent = () => {
+const AppStack = () => {
   const { user, loading } = useAuth();
 
   useEffect(() => {
@@ -16,7 +18,7 @@ const AppContent = () => {
   }, []);
 
   if (loading) {
-    return null;
+    return <StatusBarSpacer />;
   }
 
   return (
@@ -25,14 +27,12 @@ const AppContent = () => {
         statusBarStyle: "dark",
         statusBarBackgroundColor: "white",
         headerShown: false,
-
-        // Smooth card-style transitions for auth flow
         animation: SCREEN_ANIMATIONS.card.animation,
         animationDuration: SCREEN_ANIMATIONS.card.animationDuration,
       }}
     >
       {user ? (
-        <Stack.Screen name="(tabs)" options={{ animation: "none" }} />
+        <Stack.Screen name="(tabs)" options={{ animation: "fade" }} />
       ) : (
         <Stack.Screen
           name="auth/login"
@@ -42,8 +42,6 @@ const AppContent = () => {
           }}
         />
       )}
-      {/* Push screens with iOS-style animation (same as client screen) */}
-
       <Stack.Screen
         name="newQuoteEdit"
         options={{
@@ -69,11 +67,22 @@ const AppContent = () => {
   );
 };
 
+const RootContent = () => {
+  useTheme(); // Subscribe to theme changes
+  return (
+    <View style={{ flex: 1 }}>
+      <StatusBarSpacer />
+      <AppStack />
+    </View>
+  );
+};
+
 export default function RootLayout() {
   return (
     <AuthProvider>
-      <StatusBarSpacer />
-      <AppContent />
+      <ThemeProvider>
+        <RootContent />
+      </ThemeProvider>
     </AuthProvider>
   );
 }

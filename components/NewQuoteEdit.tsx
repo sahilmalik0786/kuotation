@@ -328,10 +328,10 @@ const NewQuoteEdit = ({ initialData, onSaveDraft }: NewQuoteEditProps) => {
       <View className="flex-row items-center justify-between p-4 px-4">
         <TouchableOpacity
           onPress={() => router.back()}
-          className="p-2 rounded-full bg-white shadow-sm"
+          className="p-2 rounded-full bg-card shadow-sm"
           activeOpacity={0.7}
         >
-          <Icon name="arrow-back" size={24} color="#1a0000" />
+          <Icon name="arrow-back" size={24} color="var(--color-foreground)" />
         </TouchableOpacity>
         <Text className="text-xl font-bold text-foreground flex-1 text-center">
           {initialData ? "Edit Quote" : "New Quote"}
@@ -342,7 +342,7 @@ const NewQuoteEdit = ({ initialData, onSaveDraft }: NewQuoteEditProps) => {
       {/* Scrollable Content */}
       <ScrollView contentContainerStyle={{ paddingBottom: 100 }}>
         {/* Client Details Section */}
-        <View className="w-full bg-white p-4 mt-4 flex gap-4 rounded-3xl px-4">
+        <View className="w-full bg-card p-4 mt-4 flex gap-4 rounded-3xl px-4">
           <View className="flex-row w-full items-center justify-between">
             <View className="flex-row items-center">
               <Image source={item} resizeMode="contain" className="size-5 " />
@@ -354,7 +354,7 @@ const NewQuoteEdit = ({ initialData, onSaveDraft }: NewQuoteEditProps) => {
               disabled={loadingClients}
               className="flex-row items-center gap-1 px-3 py-1.5 bg-primary/10 rounded-xl active-opacity-80"
             >
-              <Icon name="people-outline" size={16} color="#bb80ff" />
+              <Icon name="people-outline" size={16} color="var(--color-primary)" />
               <Text className="text-sm font-medium text-primary">
                 Select Client
               </Text>
@@ -366,27 +366,27 @@ const NewQuoteEdit = ({ initialData, onSaveDraft }: NewQuoteEditProps) => {
                 placeholder="Client Name *"
                 value={clientName}
                 onChangeText={setClientName}
-                className="border border-border rounded-2xl p-3 bg-white"
+                className="border border-border rounded-2xl p-3 bg-background"
               />
               <TextInput
                 placeholder="Email"
                 value={clientEmail}
                 onChangeText={setClientEmail}
-                className="border border-border rounded-2xl p-3 bg-white"
+                className="border border-border rounded-2xl p-3 bg-background"
                 keyboardType="email-address"
               />
               <TextInput
                 placeholder="Phone"
                 value={clientPhone}
                 onChangeText={setClientPhone}
-                className="border border-border rounded-2xl p-3 bg-white"
+                className="border border-border rounded-2xl p-3 bg-background"
                 keyboardType="phone-pad"
               />
               <TextInput
                 placeholder="Address"
                 value={clientAddress}
                 onChangeText={setClientAddress}
-                className="border border-border rounded-2xl p-3 bg-white"
+                className="border border-border rounded-2xl p-3 bg-background"
                 multiline
                 numberOfLines={2}
               />
@@ -394,7 +394,7 @@ const NewQuoteEdit = ({ initialData, onSaveDraft }: NewQuoteEditProps) => {
           )}
           {!clientSelected && (
             <View className="flex items-center justify-center py-8 px-4">
-              <Icon name="person-add-outline" size={48} color="#aeaea6" />
+              <Icon name="person-add-outline" size={48} color="var(--color-muted-foreground)" />
               <Text className="text-center text-muted-foreground mt-3 px-6">
                 Tap "Select Client" to choose from your saved clients and
                 auto-fill details
@@ -404,7 +404,7 @@ const NewQuoteEdit = ({ initialData, onSaveDraft }: NewQuoteEditProps) => {
         </View>
 
         {/* Line Items Section */}
-        <View className="w-full bg-white p-2 mt-3 flex gap-3 rounded-3xl ">
+        <View className="w-full bg-card p-2 mt-3 flex gap-3 rounded-3xl ">
           <View className="flex-row w-full items-center pl-4">
             <Image source={item} resizeMode="contain" className="size-5 " />
             <Text className="text-lg"> Line Items </Text>
@@ -428,21 +428,21 @@ const NewQuoteEdit = ({ initialData, onSaveDraft }: NewQuoteEditProps) => {
           {/* Add Button */}
           <TouchableOpacity
             onPress={addLineItem}
-            className="w-10/12 flex-row items-center self-center justify-center gap-2 p-3 bg-accent-foreground/10 border-2 border-dashed border-shade-stone rounded-xl mt-2"
+            className="w-10/12 flex-row items-center self-center justify-center gap-2 p-3 bg-accent/10 border-2 border-dashed border-accent rounded-xl mt-2"
             activeOpacity={0.8}
           >
             {/* <Image source={addIcon} resizeMode="contain" className="size-5" /> */}
-            <Icon name="add-circle-outline" size={18} color="#bb80ff" />
-            <Text className="text-lg font-medium text-muted-inverse">
+            <Icon name="add-circle-outline" size={18} color="var(--color-accent)" />
+            <Text className="text-lg font-medium text-muted-foreground">
               Add Line Item
             </Text>
           </TouchableOpacity>
         </View>
 
         {/* Total Quote Card */}
-        <View className="w-full bg-white p-4 mt-3 mb-8 flex gap-3 rounded-3xl border border-shell">
+        <View className="w-full bg-card p-4 mt-3 mb-8 flex gap-3 rounded-3xl border border-border">
           <View className="flex-row items-center justify-between">
-            <Text className="text-xl font-bold text-muted-inverse w-full">
+            <Text className="text-xl font-bold text-muted-foreground w-full">
               Quote Total
             </Text>
           </View>
@@ -469,9 +469,9 @@ const NewQuoteEdit = ({ initialData, onSaveDraft }: NewQuoteEditProps) => {
           <View className="flex-row gap-3 mt-4">
             <TouchableOpacity
               onPress={handleSaveDraft}
-              className="flex-1 flex-row items-center justify-center gap-2 p-3 bg-accent-foreground rounded-xl active-opacity-80 border border-shade-stone"
+              className="flex-1 flex-row items-center justify-center gap-2 p-3 bg-accent rounded-xl active-opacity-80 border border-border"
             >
-              <Text className="text-lg font-semibold text-muted-inverse">
+              <Text className="text-lg font-semibold text-accent-foreground">
                 Save Draft
               </Text>
             </TouchableOpacity>
@@ -481,10 +481,10 @@ const NewQuoteEdit = ({ initialData, onSaveDraft }: NewQuoteEditProps) => {
               className="flex-1 flex-row items-center justify-center gap-2 p-3 bg-primary rounded-xl active-opacity-80"
             >
               {generatingPDF ? (
-                <ActivityIndicator size="small" color="white" />
+                <ActivityIndicator size="small" color="var(--color-primary-foreground)" />
               ) : (
                 <>
-                  <Icon name="send-outline" size={20} color="white" />
+                  <Icon name="send-outline" size={20} color="var(--color-primary-foreground)" />
                   <Text className="text-lg font-semibold text-primary-foreground">
                     Send Quote
                   </Text>
@@ -507,13 +507,13 @@ const NewQuoteEdit = ({ initialData, onSaveDraft }: NewQuoteEditProps) => {
             <View style={styles.modalHeader}>
               <Text style={styles.modalTitle}>Select Client</Text>
               <TouchableOpacity onPress={() => setShowClientPicker(false)}>
-                <Icon name="close" size={28} color="#1a0000" />
+                <Icon name="close" size={28} color="var(--color-foreground)" />
               </TouchableOpacity>
             </View>
 
             {loadingClients ? (
               <View style={styles.loadingContainer}>
-                <ActivityIndicator size="large" color="#21ba4c" />
+                <ActivityIndicator size="large" color="var(--color-primary)" />
                 <Text style={styles.loadingText}>Loading clients...</Text>
               </View>
             ) : savedClients.length === 0 ? (
@@ -521,7 +521,7 @@ const NewQuoteEdit = ({ initialData, onSaveDraft }: NewQuoteEditProps) => {
                 <Icon
                   name="person-add-outline"
                   size={64}
-                  color="#aeaea6"
+                  color="var(--color-muted-foreground)"
                   style={styles.emptyIcon}
                 />
                 <Text style={styles.emptyTitle}>No Clients Saved</Text>
@@ -573,7 +573,7 @@ const NewQuoteEdit = ({ initialData, onSaveDraft }: NewQuoteEditProps) => {
                             <Icon
                               name="call-outline"
                               size={14}
-                              color="#aeaea6"
+                              color="var(--color-muted-foreground)"
                             />
                             <Text style={styles.clientDetail}>
                               {client.phone}
@@ -585,7 +585,7 @@ const NewQuoteEdit = ({ initialData, onSaveDraft }: NewQuoteEditProps) => {
                             <Icon
                               name="mail-outline"
                               size={14}
-                              color="#aeaea6"
+                              color="var(--color-muted-foreground)"
                             />
                             <Text style={styles.clientDetail}>
                               {client.email}
@@ -594,7 +594,7 @@ const NewQuoteEdit = ({ initialData, onSaveDraft }: NewQuoteEditProps) => {
                         )}
                       </View>
                     </View>
-                    <Icon name="chevron-forward" size={24} color="#d1c9c1" />
+                    <Icon name="chevron-forward" size={24} color="var(--color-muted-foreground)" />
                   </TouchableOpacity>
                 ))}
               </View>
@@ -614,7 +614,7 @@ const styles = StyleSheet.create({
     padding: 20,
   },
   modalContainer: {
-    backgroundColor: "#fff",
+    backgroundColor: "var(--color-background)",
     borderRadius: 20,
     maxHeight: "85%",
     width: "100%",
@@ -625,12 +625,12 @@ const styles = StyleSheet.create({
     alignItems: "center",
     padding: 20,
     borderBottomWidth: 1,
-    borderBottomColor: "#d1c9c1",
+    borderBottomColor: "var(--color-border)",
   },
   modalTitle: {
     fontSize: 20,
     fontWeight: "700",
-    color: "#1a0000",
+    color: "var(--color-foreground)",
   },
   loadingContainer: {
     padding: 40,
@@ -638,7 +638,7 @@ const styles = StyleSheet.create({
   },
   loadingText: {
     marginTop: 12,
-    color: "#514f4c",
+    color: "var(--color-muted-foreground)",
     fontSize: 16,
   },
   emptyState: {
@@ -651,24 +651,24 @@ const styles = StyleSheet.create({
   emptyTitle: {
     fontSize: 18,
     fontWeight: "600",
-    color: "#1a0000",
+    color: "var(--color-foreground)",
     marginBottom: 8,
     textAlign: "center",
   },
   emptyMessage: {
-    color: "#514f4c",
+    color: "var(--color-muted-foreground)",
     textAlign: "center",
     marginBottom: 24,
     paddingHorizontal: 20,
   },
   addClientButton: {
-    backgroundColor: "#bb80ff",
+    backgroundColor: "var(--color-primary)",
     paddingHorizontal: 32,
     paddingVertical: 14,
     borderRadius: 12,
   },
   addClientButtonText: {
-    color: "#fff",
+    color: "var(--color-primary-foreground)",
     fontWeight: "600",
     fontSize: 16,
   },
@@ -680,17 +680,17 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: 16,
     padding: 16,
-    backgroundColor: "#fff",
+    backgroundColor: "var(--color-card)",
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: "#d1c9c1",
+    borderColor: "var(--color-border)",
     marginBottom: 12,
   },
   clientAvatar: {
     width: 48,
     height: 48,
     borderRadius: 24,
-    backgroundColor: "#e9e2e7",
+    backgroundColor: "var(--color-muted)",
     alignItems: "center",
     justifyContent: "center",
   },
@@ -702,7 +702,7 @@ const styles = StyleSheet.create({
   avatarInitial: {
     fontSize: 18,
     fontWeight: "700",
-    color: "#bb80ff",
+    color: "var(--color-primary)",
   },
   clientInfo: {
     flex: 1,
@@ -711,11 +711,11 @@ const styles = StyleSheet.create({
   clientName: {
     fontSize: 16,
     fontWeight: "600",
-    color: "#1a0000",
+    color: "var(--color-foreground)",
   },
   clientCompany: {
     fontSize: 13,
-    color: "#514f4c",
+    color: "var(--color-muted-foreground)",
     marginTop: 2,
   },
   clientDetails: {
@@ -731,7 +731,7 @@ const styles = StyleSheet.create({
   },
   clientDetail: {
     fontSize: 13,
-    color: "#514f4c",
+    color: "var(--color-muted-foreground)",
   },
 });
 

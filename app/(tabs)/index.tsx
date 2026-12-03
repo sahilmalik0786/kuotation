@@ -60,7 +60,7 @@ export default function Index() {
   const sentCount = quotes.filter((q) => q.status === "sent").length;
 
   const renderHeader = () => (
-    <View className="pb-2">
+    <View className="pb-2 ">
       <QuotationHero
         greeting="Good Morning,"
         username={user?.email?.trim()}
@@ -69,51 +69,24 @@ export default function Index() {
       <View className="px-5 pt-2">
         <TouchableOpacity
           activeOpacity={0.85}
-          className="flex-row items-center justify-between rounded-2xl bg-linear-to-r from-charcoal via-muted-foreground to-muted-inverse px-5 py-4 shadow-sm mb-6"
+          className="flex-row items-center justify-between rounded-2xl bg-primary px-5 py-4 shadow-sm mb-6"
         >
           <View>
-            <Text className="font-quicksand-bold text-[16px] text-white">
+            <Text className="font-quicksand-bold text-[16px] text-primary-foreground">
               Create New Quotation
             </Text>
-            <Text className="font-quicksand-medium text-[12.5px] text-stone-300 mt-0.5">
+            <Text className="font-quicksand-medium text-[12.5px] text-primary-foreground/80 mt-0.5">
               Add line items, taxes, and share PDF
             </Text>
           </View>
-          <View className="h-9 w-9 items-center justify-center rounded-xl bg-[#4CA86B]">
-            <Text className="text-[20px] font-bold text-white">+</Text>
+          <View className="h-9 w-9 items-center justify-center rounded-xl bg-accent">
+            <Text className="text-[20px] font-bold text-accent-foreground">+</Text>
           </View>
         </TouchableOpacity>
       </View>
-      {/* Stats Cards - Fluz style audience cards */}
-      {/* <View className="flex-row gap-4 mb-6">
-        <BigCard
-          title="Total Quotes"
-          value={quotes.length.toString()}
-          icon="document"
-          variant="blue"
-          classname=""
-        />
-      </View> */}
-      {/* <View className="flex-row gap-4 mb-6">
-        <BigCard
-          title="Drafts"
-          value={draftCount.toString()}
-          icon="document-text"
-          variant="amber"
-          classname=""
-        />
-        <BigCard
-          title="Sent"
-          value={sentCount.toString()}
-          icon="send"
-          variant="mint"
-          classname=""
-        />
-      </View> */}
-
       {/* Recent Activity Header */}
       <View className="flex-row justify-between items-center mb-4 px-4">
-        <Text className="text-xl text-ink">Recent Quotes</Text>
+        <Text className="text-xl text-foreground">Recent Quotes</Text>
         <OpacityPressable
           onPress={() => router.push("/newQuote")}
           activeOpacity={0.8}
@@ -128,21 +101,21 @@ export default function Index() {
 
   const renderEmpty = () => (
     <View className="flex-1 items-center justify-center py-24 px-6">
-      <View className="w-24 h-24 rounded-full bg-stone items-center justify-center mb-6">
-        <Icon name="document-text-outline" size={48} color="#221919" />
+      <View className="w-24 h-24 rounded-full bg-muted items-center justify-center mb-6">
+        <Icon name="document-text-outline" size={48} color="var(--color-foreground)" />
       </View>
-      <Text className="text-heading-lg text-ink text-center mb-2">
+      <Text className="text-heading-lg text-foreground text-center mb-2">
         No Quotes Yet
       </Text>
-      <Text className="text-body text-muted-inverse text-center mb-8 px-4">
+      <Text className="text-body text-muted-foreground text-center mb-8 px-4">
         Create your first quote to get started
       </Text>
       <OpacityPressable
         onPress={() => router.push("/newQuoteEdit")}
         activeOpacity={0.9}
-        className="btn-primary"
+        className="bg-primary text-primary-foreground px-6 py-3 rounded-full"
       >
-        <Text className="text-button text-cream">Create Quote</Text>
+        <Text className="text-button">Create Quote</Text>
       </OpacityPressable>
     </View>
   );
@@ -151,10 +124,10 @@ export default function Index() {
   const ItemSeparator = () => <View style={{ height: 16 }} />;
 
   return (
-    <View className="flex-1 bg-canvas ">
+    <View className="flex-1 bg-background">
       {loading ? (
         <View className="flex-1  items-center justify-center">
-          <Text className="text-body text-muted">Loading...</Text>
+          <Text className="text-body text-muted-foreground">Loading...</Text>
         </View>
       ) : (
         <FlatList

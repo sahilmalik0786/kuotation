@@ -88,26 +88,25 @@ const LoginScreen = () => {
       style={{ flex: 1 }}
       keyboardVerticalOffset={0}
     >
-      {" "}
-      <ScrollView className="flex-1 bg-canvas">
-        <View className="h-full w-full bg-canvas">
+      <ScrollView className="flex-1 bg-background">
+        <View className="h-full w-full bg-background">
           {/* Logo/Brand - Fluz style */}
           <View className="items-center mb-8 mt-20">
-            <View className="w-24 h-24 rounded-full bg-charcoal items-center justify-center mb-6">
-              <Icon name="document-text-outline" size={48} color="#98bbf4" />
+            <View className="w-24 h-24 rounded-full bg-muted items-center justify-center mb-6">
+              <Icon name="document-text-outline" size={48} color="var(--color-primary)" />
             </View>
-            <Text className="text-heading text-ink mb-2">Kuotation</Text>
-            <Text className="text-body text-muted-inverse">
+            <Text className="text-heading text-foreground mb-2">Kuotation</Text>
+            <Text className="text-body text-muted-foreground">
               Professional Quotes Made Simple
             </Text>
           </View>
 
           {/* Form - Fluz style */}
           <View className="w-full max-w-100 self-center">
-            <Text className="text-heading-lg text-ink text-center mb-3">
+            <Text className="text-heading-lg text-foreground text-center mb-3">
               {isSignUp ? "Create Account" : "Welcome Back"}
             </Text>
-            <Text className="text-body text-muted-inverse text-center mb-10">
+            <Text className="text-body text-muted-foreground text-center mb-10">
               {isSignUp
                 ? "Sign up to start creating quotes"
                 : "Sign in to access your quotes"}
@@ -118,14 +117,14 @@ const LoginScreen = () => {
                 <Icon
                   name="mail-outline"
                   size={22}
-                  color="#aeaea6"
+                  color="var(--color-muted-foreground)"
                   className="absolute left-4 top-1/2 -translate-y-1/2"
                 />
                 <TextInput
                   placeholder="Email"
                   value={email}
                   onChangeText={setEmail}
-                  className="w-full pl-12 pr-4 py-4 bg-white border border-stone-shade rounded-full text-ink placeholder:text-muted-inverse"
+                  className="w-full pl-12 pr-4 py-4 bg-card border border-border rounded-full text-foreground placeholder:text-muted-foreground"
                   autoCapitalize="none"
                   keyboardType="email-address"
                   autoComplete="email"
@@ -140,14 +139,14 @@ const LoginScreen = () => {
                 <Icon
                   name="lock-closed-outline"
                   size={22}
-                  color="#aeaea6"
+                  color="var(--color-muted-foreground)"
                   className="absolute left-4 top-1/2 -translate-y-1/2"
                 />
                 <TextInput
                   placeholder="Password (min 6 characters)"
                   value={password}
                   onChangeText={setPassword}
-                  className="w-full pl-12 pr-4 py-4 bg-white border border-stone-shade rounded-full text-ink placeholder:text-muted-inverse"
+                  className="w-full pl-12 pr-4 py-4 bg-card border border-border rounded-full text-foreground placeholder:text-muted-foreground"
                   secureTextEntry
                   autoComplete={isSignUp ? "new-password" : "password"}
                   textContentType={isSignUp ? "newPassword" : "password"}
@@ -161,11 +160,11 @@ const LoginScreen = () => {
               onPress={handleMagicLink}
               disabled={loading}
               activeOpacity={0.8}
-              className="btn-pale mb-4"
+              className="bg-accent text-accent-foreground px-6 py-3 rounded-full mb-4"
             >
-              <Text className="text-button text-action-text flex-row items-center justify-center gap-2">
+              <Text className="text-button text-accent-foreground flex-row items-center justify-center gap-2">
                 Or sign in with magic link
-                <Icon name="arrow-forward-outline" size={18} color="#1a0000" />
+                <Icon name="arrow-forward-outline" size={18} color="var(--color-accent-foreground)" />
               </Text>
             </OpacityPressable>
 
@@ -174,12 +173,12 @@ const LoginScreen = () => {
               onPress={handleSubmit}
               disabled={loading || authLoading}
               springConfig={SPRING_CONFIG.gentle}
-              className="btn-primary mb-8"
+              className="bg-primary text-primary-foreground px-6 py-3 rounded-full mb-8"
             >
               {loading ? (
-                <ActivityIndicator size="small" color="#fff9fe" />
+                <ActivityIndicator size="small" color="var(--color-primary-foreground)" />
               ) : (
-                <Text className="text-button text-cream">
+                <Text className="text-button">
                   {isSignUp ? "Create Account" : "Sign In"}
                 </Text>
               )}
@@ -187,7 +186,7 @@ const LoginScreen = () => {
 
             {/* Toggle Sign Up / Sign In */}
             <View className="flex-row items-center justify-center gap-2">
-              <Text className="text-body text-muted-inverse">
+              <Text className="text-body text-muted-foreground">
                 {isSignUp
                   ? "Already have an account?"
                   : "Don't have an account?"}
@@ -198,7 +197,7 @@ const LoginScreen = () => {
                 activeOpacity={0.8}
                 className="flex-row items-center justify-center"
               >
-                <Text className="text-button text-green">
+                <Text className="text-button text-primary">
                   {isSignUp ? "Sign In" : "Sign Up"}
                 </Text>
               </OpacityPressable>

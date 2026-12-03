@@ -13,11 +13,11 @@ import {
   FlatList,
   Image,
   Modal,
-  SafeAreaView,
   Text,
   TextInput,
   View,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { OpacityPressable } from "./Pressable";
 
 interface ContactData {
@@ -148,9 +148,9 @@ const ContactPicker = ({ visible, onClose, onSelect }: ContactPickerProps) => {
         onClose();
       }}
       activeOpacity={0.7}
-      className="flex-row items-center gap-4 p-4 border-b border-stone-shade"
+      className="flex-row items-center gap-4 p-4 border-b border-border"
     >
-      <View className="w-12 h-12 rounded-full items-center justify-center bg-charcoal">
+      <View className="w-12 h-12 rounded-full items-center justify-center bg-muted">
         {item.image ? (
           <Image
             source={{ uri: item.image }}
@@ -158,36 +158,50 @@ const ContactPicker = ({ visible, onClose, onSelect }: ContactPickerProps) => {
             resizeMode="cover"
           />
         ) : (
-          <Text className="text-lg font-bold text-nav-text">
+          <Text className="text-lg font-bold text-foreground">
             {item.name.charAt(0).toUpperCase()}
           </Text>
         )}
       </View>
       <View className="flex-1 min-w-0">
-        <Text className="text-body text-ink truncate">{item.name}</Text>
+        <Text className="text-body text-foreground truncate">{item.name}</Text>
         {item.company && (
-          <Text className="text-eyebrow text-muted-inverse truncate">{item.company}</Text>
+          <Text className="text-eyebrow text-muted-foreground truncate">
+            {item.company}
+          </Text>
         )}
         <View className="flex-row gap-3 mt-1">
           {item.phoneNumbers && item.phoneNumbers.length > 0 && (
             <View className="flex-row items-center gap-1">
-              <Icon name="call-outline" size={14} color="#aeaea6" />
-              <Text className="text-eyebrow text-muted-inverse">
+              <Icon
+                name="call-outline"
+                size={14}
+                color="var(--color-muted-foreground)"
+              />
+              <Text className="text-eyebrow text-muted-foreground">
                 {formatPhone(item.phoneNumbers[0].number)}
               </Text>
             </View>
           )}
           {item.emailAddresses && item.emailAddresses.length > 0 && (
             <View className="flex-row items-center gap-1">
-              <Icon name="mail-outline" size={14} color="#aeaea6" />
-              <Text className="text-eyebrow text-muted-inverse truncate">
+              <Icon
+                name="mail-outline"
+                size={14}
+                color="var(--color-muted-foreground)"
+              />
+              <Text className="text-eyebrow text-muted-foreground truncate">
                 {item.emailAddresses[0].email}
               </Text>
             </View>
           )}
         </View>
       </View>
-      <Icon name="chevron-forward" size={20} color="#d1c9c1" />
+      <Icon
+        name="chevron-forward"
+        size={20}
+        color="var(--color-muted-foreground)"
+      />
     </OpacityPressable>
   );
 
@@ -201,30 +215,36 @@ const ContactPicker = ({ visible, onClose, onSelect }: ContactPickerProps) => {
       onRequestClose={onClose}
     >
       <View className="flex-1 bg-black/50 justify-center p-4">
-        <SafeAreaView className="bg-white rounded-2xl flex-1 max-h-[90%] overflow-hidden">
+        <SafeAreaView className="bg-background rounded-2xl flex-1 max-h-[90%] overflow-hidden">
           {/* Header - Fluz style */}
-          <View className="flex-row items-center justify-between p-4 border-b border-stone-shade bg-white rounded-t-2xl">
-            <OpacityPressable onPress={onClose} activeOpacity={0.7} className="p-2">
-              <Icon name="close" size={28} color="#1a0000" />
+          <View className="flex-row items-center justify-between p-4 border-b border-border bg-background rounded-t-2xl">
+            <OpacityPressable
+              onPress={onClose}
+              activeOpacity={0.7}
+              className="p-2"
+            >
+              <Icon name="close" size={28} color="var(--color-foreground)" />
             </OpacityPressable>
-            <Text className="text-heading text-ink text-center flex-1">Select Contact</Text>
+            <Text className="text-heading text-foreground text-center flex-1">
+              Select Contact
+            </Text>
             <View className="w-12" />
           </View>
 
           {/* Search - Fluz style search capsule */}
-          <View className="p-4 border-b border-stone-shade bg-white">
+          <View className="p-4 border-b border-border bg-background">
             <View className="relative">
               <Icon
                 name="search"
                 size={20}
-                color="#aeaea6"
+                color="var(--color-muted-foreground)"
                 className="absolute left-3 top-1/2 -translate-y-1/2 z-10"
               />
               <TextInput
                 placeholder="Search contacts..."
                 value={search}
                 onChangeText={setSearch}
-                className="w-full pl-11 pr-4 py-3 bg-nav-text rounded-full text-base text-ink placeholder:text-muted-inverse"
+                className="w-full pl-11 pr-4 py-3 bg-muted rounded-full text-base text-foreground placeholder:text-muted-foreground"
                 autoFocus
               />
             </View>
@@ -234,32 +254,46 @@ const ContactPicker = ({ visible, onClose, onSelect }: ContactPickerProps) => {
           <View className="flex-1 overflow-hidden">
             {permissionDenied ? (
               <View className="flex-1 items-center justify-center p-8">
-                <Icon name="contract-outline" size={64} color="#aeaea6" className="mb-4" />
-                <Text className="text-card-heading text-ink mb-2 text-center">Permission Required</Text>
-                <Text className="text-body text-muted-inverse text-center px-8">
+                <Icon
+                  name="contract-outline"
+                  size={64}
+                  color="var(--color-muted-foreground)"
+                  className="mb-4"
+                />
+                <Text className="text-card-heading text-foreground mb-2 text-center">
+                  Permission Required
+                </Text>
+                <Text className="text-body text-muted-foreground text-center px-8">
                   Please grant access to contacts in Settings to add clients
                   from your address book.
                 </Text>
                 <OpacityPressable
                   onPress={() => requestPermissionsAsync().then(loadContacts)}
                   activeOpacity={0.8}
-                  className="btn-primary mt-4"
+                  className="bg-primary text-primary-foreground px-6 py-3 rounded-full mt-4"
                 >
-                  <Text className="text-button text-cream">Grant Permission</Text>
+                  <Text className="text-button">Grant Permission</Text>
                 </OpacityPressable>
               </View>
             ) : loading ? (
               <View className="flex-1 items-center justify-center">
-                <ActivityIndicator size="large" color="#21ba4c" />
-                <Text className="mt-4 text-body text-muted-inverse">Loading contacts...</Text>
+                <ActivityIndicator size="large" color="var(--color-primary)" />
+                <Text className="mt-4 text-body text-muted-foreground">
+                  Loading contacts...
+                </Text>
               </View>
             ) : filteredContacts.length === 0 ? (
               <View className="flex-1 items-center justify-center p-8">
-                <Icon name="person-remove-outline" size={64} color="#aeaea6" className="mb-4" />
-                <Text className="text-card-heading text-ink mb-2 text-center">
+                <Icon
+                  name="person-remove-outline"
+                  size={64}
+                  color="var(--color-muted-foreground)"
+                  className="mb-4"
+                />
+                <Text className="text-card-heading text-foreground mb-2 text-center">
                   {search ? "No matching contacts" : "No contacts found"}
                 </Text>
-                <Text className="text-body text-muted-inverse text-center px-8">
+                <Text className="text-body text-muted-foreground text-center px-8">
                   {search
                     ? "Try a different search term"
                     : "No contacts with names available"}

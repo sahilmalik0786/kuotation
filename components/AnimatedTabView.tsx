@@ -1,21 +1,22 @@
 import { tabs } from "@/constants/data";
 import Icon from "@react-native-vector-icons/ionicons";
-import React, { Suspense, lazy, useState } from "react";
+import React, { Suspense, lazy, useState, memo, useContext } from "react";
 import { Dimensions, StyleSheet, View, useColorScheme } from "react-native";
 import Animated, {
-    interpolate,
-    useAnimatedStyle,
-    useDerivedValue,
-    useSharedValue,
-    withSpring,
-    withTiming,
+  interpolate,
+  useAnimatedStyle,
+  useDerivedValue,
+  useSharedValue,
+  withSpring,
+  withTiming,
 } from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
 import {
-    SceneRendererProps,
-    TabBarProps,
-    TabView,
+  SceneRendererProps,
+  TabBarProps,
+  TabView,
 } from "react-native-tab-view";
+import { ThemeContext, ThemeContextType } from "@/context/ThemeContext";
 
 const { width: SCREEN_WIDTH } = Dimensions.get("window");
 const TOTAL_TABS = tabs.length;
@@ -51,7 +52,18 @@ const sceneComponents: Record<string, React.ComponentType<any>> = {
   settings: SettingsScreen,
 };
 
-export const AnimatedTabView = () => {
+// Lightweight wrapper - only re-renders for theme class
+const ThemeWrapper = ({ children }: { children: React.ReactNode }) => {
+  const { resolvedTheme } = useContext(ThemeContext) as ThemeContextType;
+  return (
+    <View style={{ flex: 1 }} className={resolvedTheme === 'dark' ? 'dark bg-background' : 'bg-background'}>
+      {children}
+    </View>
+  );
+};
+
+// Memoized main component - only re-renders on navigation, NOT theme
+const AnimatedTabViewInner = memo(() => {
   const colorScheme = useColorScheme();
 
   const [index, setIndex] = useState(0);
@@ -63,10 +75,6 @@ export const AnimatedTabView = () => {
   const activeIndex = useSharedValue(0);
   const prevIndex = useSharedValue(0); // Tracks previous index for cross-fade
   const crossFadeProgress = useSharedValue(0); // Animates 0→1 when transitioning
-
-  // Tab bar background colors
-  const tabBarBackground = colorScheme === "dark" ? "#221919" : "#ededec";
-  const inactiveIconColor = colorScheme === "dark" ? "#aeaea6" : "#221919";
 
   // Sync shared values with React state
   const derivedIndex = useDerivedValue(() => {
@@ -100,11 +108,11 @@ export const AnimatedTabView = () => {
   });
 
   // Cross-fade styles - one per scene, created at top level (hooks rules)
-  const fadeStyles = routes.map((_, sceneIndex) =>
+  const fadeStyles = routes.map((_: { key: string; title: string }, sceneIndex: number) =>
     useAnimatedStyle(() => {
       const isPreviousScene = sceneIndex === prevIndex.value;
       const opacity = isPreviousScene
-        ? interpolate(crossFadeProgress.value, [1, 1], [1, 0], "clamp")
+        ? interpolate(crossFadeProgress.value, [0, 1], [1, 0], "clamp")
         : 1;
       return { opacity };
     }),
@@ -115,29 +123,25 @@ export const AnimatedTabView = () => {
     const { navigationState, jumpTo } = props;
 
     return (
-      <View style={styles.tabBarContainer} className="bg-canvas ">
+      <View style={styles.tabBarContainer} className="bg-background">
         <SafeAreaView edges={["bottom"]} style={styles.safeArea}>
           <View
             style={[
               styles.tabBar,
-              // { backgroundColor: tabBarBackground, shadowColor: tabBarShadow },
             ]}
-            className="border-accent-foreground border-2 bg-canvas "
+            className="border-border bg-background"
           >
             {/* Animated Indicator - Sliding bubble */}
             <Animated.View
               style={[
                 styles.indicator,
                 {
-                  // backgroundColor: indicatorColor,
                   width: TAB_WIDTH,
                   height: 52,
                 },
                 animatedIndicatorStyle,
               ]}
-              className={
-                "border border-shell bg-linear-to-r from-charcoal via-muted-foreground  to-muted-inverse"
-              }
+              className="border-border bg-primary"
             />
 
             {/* Tab Buttons */}
@@ -160,7 +164,13 @@ export const AnimatedTabView = () => {
                   <Icon
                     name={iconName}
                     size={28}
-                    color={isFocused ? "#FFFFFF" : inactiveIconColor}
+                    color={
+                      isFocused
+                        ? "#FFFFFF"
+                        : colorScheme === "dark"
+                        ? "#aeaea6"
+                        : "#221919"
+                    }
                   />
                 </View>
               );
@@ -179,7 +189,7 @@ export const AnimatedTabView = () => {
     if (!Scene) return null;
 
     // Find the scene index for cross-fade
-    const sceneIndex = routes.findIndex((r) => r.key === props.route.key);
+    const sceneIndex = routes.findIndex((r: { key: string; title: string }) => r.key === props.route.key);
 
     return (
       <Animated.View style={[styles.sceneContainer, fadeStyles[sceneIndex]]}>
@@ -191,7 +201,7 @@ export const AnimatedTabView = () => {
   };
 
   return (
-    <View style={{ flex: 1 }}>
+    <View style={{ flex: 1 }} className="bg-background">
       <TabView
         navigationState={{ index, routes }}
         renderScene={renderScene}
@@ -203,7 +213,7 @@ export const AnimatedTabView = () => {
       />
     </View>
   );
-};
+});
 
 const styles = StyleSheet.create({
   tabView: {
@@ -231,24 +241,16 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     height: 72,
-    // paddingTop: 8,
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
     shadowOffset: { width: 0, height: -4 },
-    // width: 80,
     shadowOpacity: 0.12,
     shadowRadius: 20,
-    // elevation: 12,
   },
   indicator: {
     position: "absolute",
     top: 8,
     borderRadius: 25,
-    // shadowColor: "#98bbf4",
-    // shadowOffset: { width: 0, height: 4 },
-    // shadowOpacity: 0.3,
-    // shadowRadius: 12,
-    // elevation: 8,
   },
   tabButton: {
     alignItems: "center",
@@ -261,5 +263,11 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
 });
+
+export const AnimatedTabView = () => (
+  <ThemeWrapper>
+    <AnimatedTabViewInner />
+  </ThemeWrapper>
+);
 
 export default AnimatedTabView;

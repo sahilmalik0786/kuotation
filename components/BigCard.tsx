@@ -19,42 +19,6 @@ const iconMap: Record<string, string> = {
 
 type Variant = "blue" | "amber" | "mint" | "default";
 
-// const variantStyles: Record<
-//   Variant,
-//   { bg: string; border: string; text: string; iconColor: string }
-// > = {
-//   green: {
-//     bg: "bg-white",
-//     border: "border-green",
-//     text: "text-ink",
-//     iconColor: "#21ba4c",
-//   },
-//   blue: {
-//     bg: "bg-white",
-//     border: "border-button-blue",
-//     text: "text-ink",
-//     iconColor: "#82beff",
-//   },
-//   amber: {
-//     bg: "bg-white",
-//     border: "border-proof-gold",
-//     text: "text-ink",
-//     iconColor: "#d9a46b",
-//   },
-//   mint: {
-//     bg: "bg-white",
-//     border: "border-button-mint",
-//     text: "text-ink",
-//     iconColor: "#5bb89a",
-//   },
-//   default: {
-//     bg: "bg-white",
-//     border: "border-stone-shade",
-//     text: "text-ink",
-//     iconColor: "#221919",
-//   },
-// };
-
 const BigCard = ({
   title,
   value,
@@ -66,14 +30,12 @@ const BigCard = ({
   const resolvedVariant: Variant = variant || "default";
 
   return (
-    // ${styles.bg} in view
     <View
-      className={`flex-1 rounded-2xl p-5 justify-between border-l-4 border border-accent-foreground shadow-lg shadow-action-ink ${classname}`}
-      // style={{ borderLeftWidth: 4, borderLeftColor: styles.iconColor }}
+      className={`flex-1 rounded-2xl p-5 justify-between border-l-4 border border-border shadow-sm ${classname}`}
     >
       <View className="flex-row justify-between items-center">
-        <Text className="text-eyebrow text-muted-inverse">{title}</Text>
-        <Icon name={iconName} size={28} className="text-muted-inverse" />
+        <Text className="text-eyebrow text-muted-foreground">{title}</Text>
+        <Icon name={iconName} size={28} className="text-muted-foreground" />
       </View>
       <View className="items-start">
         <Text className="text-stat text-muted-foreground">{value}</Text>

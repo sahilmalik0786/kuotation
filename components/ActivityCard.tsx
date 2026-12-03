@@ -15,46 +15,46 @@ const ActivityCard = ({ quote, onPress }: ActivityCardProps) => {
   const statusConfig = isSent
     ? {
         icon: "send-outline" as const,
-        color: "#21ba4c",
-        bg: "bg-green/20",
-        textColor: "text-green",
+        color: "var(--color-primary)",
+        bg: "bg-primary/20",
+        textColor: "text-primary",
       }
     : {
         icon: "document-text-outline" as const,
-        color: "#d9a46b",
-        bg: "bg-proof-gold/20",
-        textColor: "text-proof-gold",
+        color: "var(--color-accent)",
+        bg: "bg-accent/20",
+        textColor: "text-accent",
       };
 
   return (
     <CardPressable
       onPress={onPress}
-      className="w-full  rounded-2xl p-4 flex-row items-center gap-4 border border-accent-foreground shadow-lg shadow-action-ink"
+      className="w-full  rounded-2xl p-4 flex-row items-center gap-4 border border-border shadow-sm"
     >
       <View
         className="w-11 h-11 rounded-lg items-center justify-center "
         style={{ backgroundColor: `${statusConfig.color}20` }}
       >
-        <Icon name={statusConfig.icon} size={22} className="text-charcoal" />
+        <Icon name={statusConfig.icon} size={22} className="text-foreground" />
       </View>
       <View className="flex-1 min-w-0">
         <View className="flex-row justify-between items-center mb-1 gap-2">
-          <Text className="text-lg text-ink">{quote.quoteNumber}</Text>
+          <Text className="text-lg text-foreground">{quote.quoteNumber}</Text>
           <View className={`rounded-full px-3 py-0.5 ${statusConfig.bg}`}>
             <Text className={`text-eyebrow ${statusConfig.textColor}`}>
               {quote.status?.toUpperCase() || "DRAFT"}
             </Text>
           </View>
         </View>
-        <Text className="text-body text-ink mb-1 truncate">
+        <Text className="text-body text-foreground mb-1 truncate">
           {quote.clientName}
         </Text>
-        <Text className="text-eyebrow text-muted-inverse">
+        <Text className="text-eyebrow text-muted-foreground">
           {formatDateShort(quote.date)}
         </Text>
       </View>
       <View className="items-end min-w-25">
-        <Text className="text-xl text-seafoam">
+        <Text className="text-xl text-primary">
           {formatCurrency(quote.total)}
         </Text>
       </View>

@@ -95,17 +95,17 @@ const ClientsScreen = () => {
   );
 
   return (
-    <View className="flex-1 bg-canvas ">
+    <View className="flex-1 bg-background">
       {/* Header - Fluz style compact navigation */}
       <View className=" px-4 py-4 flex-row items-center justify-between mt-10">
         <Text className="text-heading text-muted-foreground">Clients</Text>
         <AnimatedPressable
           onPress={handleAddFromContacts}
           springConfig={SPRING_CONFIG.gentle}
-          className="flex-row items-center gap-2 bg-linear-to-r from-charcoal via-muted-foreground to-muted-inverse px-4 py-2 rounded-full"
+          className="flex-row items-center gap-2 bg-primary px-4 py-2 rounded-full"
         >
-          <Icon name="person-add-outline" size={16} color="#fff" />
-          <Text className="text-md text-white w-fit">Add Contact</Text>
+          <Icon name="person-add-outline" size={16} color="var(--color-primary-foreground)" />
+          <Text className="text-md text-primary-foreground w-fit">Add Contact</Text>
         </AnimatedPressable>
       </View>
 
@@ -115,14 +115,14 @@ const ClientsScreen = () => {
           <Icon
             name="search"
             size={20}
-            color="#aeaea6"
+            color="var(--color-muted-foreground)"
             className="absolute left-3 top-1/2 -translate-y-1/2"
           />
           <TextInput
             placeholder="Search clients..."
             value={search}
             onChangeText={setSearch}
-            className="w-full pl-10 pr-4 py-3 bg-muted-inverse border border-shell text-ink rounded-full placeholder:text-muted-foreground"
+            className="w-full pl-10 pr-4 py-3 bg-muted border border-border text-foreground rounded-full placeholder:text-muted-foreground"
           />
         </View>
       </View>
@@ -130,7 +130,7 @@ const ClientsScreen = () => {
       {/* Client List */}
       {loading ? (
         <View className="flex-1 items-center justify-center">
-          <Text className="text-body text-muted-inverse">
+          <Text className="text-body text-muted-foreground">
             Loading clients...
           </Text>
         </View>
@@ -143,13 +143,13 @@ const ClientsScreen = () => {
             className="flex-1 items-center justify-center px-8"
             style={{ minHeight: 350 }}
           >
-            <View className="w-20 h-20 rounded-full bg-stone items-center justify-center mb-5">
-              <Icon name="people-outline" size={28} color="#221919" />
+            <View className="w-20 h-20 rounded-full bg-muted items-center justify-center mb-5">
+              <Icon name="people-outline" size={28} color="var(--color-foreground)" />
             </View>
-            <Text className="text-heading-lg text-ink text-center mb-2">
+            <Text className="text-heading-lg text-foreground text-center mb-2">
               {search ? "No matching clients" : "No Clients Yet"}
             </Text>
-            <Text className="text-body text-muted-inverse text-center mb-8 px-4">
+            <Text className="text-body text-muted-foreground text-center mb-8 px-4">
               {search
                 ? "Try a different search term"
                 : "Add clients from your contacts to get started"}
@@ -158,11 +158,9 @@ const ClientsScreen = () => {
               <AnimatedPressable
                 onPress={handleAddFromContacts}
                 springConfig={SPRING_CONFIG.gentle}
-                className="btn-pale"
+                className="bg-accent text-accent-foreground px-6 py-3 rounded-full"
               >
-                <Text className="text-button text-action-text">
-                  Add from Contacts
-                </Text>
+                <Text className="text-button">Add from Contacts</Text>
               </AnimatedPressable>
             )}
           </View>

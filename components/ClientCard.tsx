@@ -42,18 +42,18 @@ const ClientCard = ({ client, onPress, onDelete }: ClientCardProps) => {
   return (
     <CardPressable
       onPress={handlePress}
-      className="w-full p-4 rounded-xl border border-accent-foreground mb-3 flex-row items-center gap-4 shadow-lg shadow-action-ink"
+      className="w-full p-4 rounded-xl border border-border mb-3 mt-3 flex-row items-center gap-4 shadow-xs"
     >
       {/* Avatar - Fluz style warm charcoal */}
-      <View className="w-14 h-14 rounded-full items-center justify-center shrink-0 bg-charcoal">
+      <View className="w-14 h-14 rounded-full items-center justify-center shrink-0 bg-muted">
         {client.avatar ? (
           <Image
             source={{ uri: client.avatar }}
-            className="w-14 h-14 rounded-full border border-shell"
+            className="w-14 h-14 rounded-full border border-border"
             resizeMode="cover"
           />
         ) : (
-          <Text className="text-xl font-bold text-nav-text">
+          <Text className="text-xl font-bold text-foreground">
             {getInitials(client.name)}
           </Text>
         )}
@@ -62,7 +62,7 @@ const ClientCard = ({ client, onPress, onDelete }: ClientCardProps) => {
       {/* Client Info */}
       <View className="flex-1 min-w-0">
         <View className="flex-row items-center justify-between">
-          <Text className="text-card-heading text-ink truncate pr-2">
+          <Text className="text-card-heading text-foreground truncate pr-2">
             {client.name}
           </Text>
           <OpacityPressable
@@ -71,14 +71,18 @@ const ClientCard = ({ client, onPress, onDelete }: ClientCardProps) => {
               onDelete();
             }}
             activeOpacity={0.5}
-            className="p-2 rounded-full bg-proof-purple/10 ml-2"
+            className="p-2 rounded-full bg-muted ml-2"
           >
-            <Icon name="trash-outline" size={20} color="#d1c9c1" />
+            <Icon
+              name="trash-outline"
+              size={20}
+              color="var(--color-muted-foreground)"
+            />
           </OpacityPressable>
         </View>
 
         {client.company && (
-          <Text className="text-body text-muted-inverse mt-1 truncate">
+          <Text className="text-body text-muted-foreground mt-1 truncate">
             {client.company}
           </Text>
         )}
@@ -86,16 +90,24 @@ const ClientCard = ({ client, onPress, onDelete }: ClientCardProps) => {
         <View className="flex-row gap-4 mt-2">
           {client.phone && (
             <View className="flex-row items-center gap-1">
-              <Icon name="call-outline" size={14} color="#aeaea6" />
-              <Text className="text-eyebrow w-full text-muted-inverse">
+              <Icon
+                name="call-outline"
+                size={14}
+                color="var(--color-muted-foreground)"
+              />
+              <Text className="text-eyebrow w-full text-muted-foreground">
                 {client.phone}
               </Text>
             </View>
           )}
           {client.email && (
             <View className="flex-row items-center gap-1">
-              <Icon name="mail-outline" size={14} color="#aeaea6" />
-              <Text className="text-eyebrow text-muted-inverse truncate">
+              <Icon
+                name="mail-outline"
+                size={14}
+                color="var(--color-muted-foreground)"
+              />
+              <Text className="text-eyebrow text-muted-foreground truncate">
                 {client.email}
               </Text>
             </View>
@@ -103,7 +115,11 @@ const ClientCard = ({ client, onPress, onDelete }: ClientCardProps) => {
         </View>
       </View>
 
-      <Icon name="chevron-forward" size={24} color="#d1c9c1" />
+      <Icon
+        name="chevron-forward"
+        size={24}
+        color="var(--color-muted-foreground)"
+      />
     </CardPressable>
   );
 };

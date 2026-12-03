@@ -104,7 +104,7 @@ const NewQuoteEditScreen = () => {
         return (
           // Client SELECTED state - 4 input fields skeleton
           <View className="flex gap-3" key="selected">
-            {/* Client Name input - border border-border rounded-2xl p-3 bg-white */}
+            {/* Client Name input - border border-border rounded-2xl p-3 bg-background */}
             <Animated.View
               style={[{ height: 56, borderRadius: 32 }, { opacity }]}
               className="bg-muted border border-border rounded-2xl"
@@ -159,13 +159,13 @@ const NewQuoteEditScreen = () => {
     };
 
     return (
-      <View className="bg-canvas h-full" style={{ flex: 1 }}>
+      <View className="bg-background h-full" style={{ flex: 1 }}>
         {/* Header with Back Button - exact match */}
         <View className="flex-row items-center justify-between p-4 px-4">
           {/* Back button - 40x40 rounded-full bg-white shadow-sm */}
           <Animated.View
             style={[{ width: 40, height: 40, borderRadius: 50 }, { opacity }]}
-            className="bg-canvas shadow-sm"
+            className="bg-card shadow-sm"
           />
           {/* Centered title - flex-1 text-center */}
           <Animated.View
@@ -182,7 +182,7 @@ const NewQuoteEditScreen = () => {
         {/* Scrollable Content - exact match */}
         <View style={{ flex: 1 }}>
           {/* Client Details Section - exact match */}
-          <View className="w-full bg-white p-4 mt-4 flex gap-4 rounded-3xl px-4">
+          <View className="w-full bg-card p-4 mt-4 flex gap-4 rounded-3xl px-4">
             {/* Section header row */}
             <View className="flex-row w-full items-center justify-between">
               <View className="flex-row items-center gap-2">
@@ -217,7 +217,7 @@ const NewQuoteEditScreen = () => {
           </View>
 
           {/* Line Items Section - exact match */}
-          <View className="w-full bg-primary-foreground p-2 mt-3 flex gap-3 rounded-3xl">
+          <View className="w-full bg-card p-2 mt-3 flex gap-3 rounded-3xl">
             {/* Section header */}
             <View className="flex-row w-full items-center pl-4">
               <Animated.View
@@ -264,7 +264,7 @@ const NewQuoteEditScreen = () => {
                   />
                 </View>
 
-                {/* Description input - border border-border rounded-xl p-3 bg-white */}
+                {/* Description input - border border-border rounded-xl p-3 bg-card */}
                 <Animated.View
                   style={[{ height: 48, borderRadius: 20 }, { opacity }]}
                   className="bg-muted border border-border rounded-xl"
@@ -303,12 +303,12 @@ const NewQuoteEditScreen = () => {
             {/* Add Button - exact match: w-full p-3 rounded-xl mt-2 with dashed border */}
             <Animated.View
               style={[{ height: 56, borderRadius: 20 }, { opacity }]}
-              className="bg-muted border-2 border-dashed border-accent-foreground rounded-xl"
+              className="bg-muted border-2 border-dashed border-border rounded-xl"
             />
           </View>
 
           {/* Total Quote Card - exact match */}
-          <View className="w-full bg-primary-foreground p-4 mt-3 mb-8 flex gap-3 rounded-3xl border border-primary">
+          <View className="w-full bg-card p-4 mt-3 mb-8 flex gap-3 rounded-3xl border border-border">
             {/* "Quote Total" header */}
             <View className="flex-row items-center justify-between">
               <Animated.View
@@ -357,7 +357,7 @@ const NewQuoteEditScreen = () => {
   }
 
   return (
-    <View className="bg-canvas h-full" style={{ flex: 1 }}>
+    <View className="bg-background h-full" style={{ flex: 1 }}>
       <NewQuoteEditComponent
         initialData={initialData}
         onSaveDraft={async (

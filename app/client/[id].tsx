@@ -109,9 +109,9 @@ const ClientDetailScreen = () => {
 
   if (loading) {
     return (
-      <SafeArea className="flex-1 bg-canvas">
+      <SafeArea className="flex-1 bg-background">
         <View className="flex-1 items-center justify-center">
-          <ActivityIndicator size="large" color="#21ba4c" />
+          <ActivityIndicator size="large" color="var(--color-primary)" />
         </View>
       </SafeArea>
     );
@@ -119,10 +119,10 @@ const ClientDetailScreen = () => {
 
   if (!client) {
     return (
-      <SafeArea className="flex-1 bg-canvas">
+      <SafeArea className="flex-1 bg-background">
         <View className="flex-1 items-center justify-center">
-          <Icon name="person-circle-outline" size={64} color="#aeaea6" />
-          <Text className="mt-3 text-body text-muted-inverse">Client not found</Text>
+          <Icon name="person-circle-outline" size={64} color="var(--color-muted-foreground)" />
+          <Text className="mt-3 text-body text-muted-foreground">Client not found</Text>
         </View>
       </SafeArea>
     );
@@ -138,15 +138,15 @@ const ClientDetailScreen = () => {
         <OpacityPressable
           onPress={() => router.back()}
           activeOpacity={0.7}
-          className="p-2 rounded-full bg-white shadow-sm"
+          className="p-2 rounded-full bg-card shadow-sm"
         >
-          <Icon name="arrow-back" size={24} color="#1a0000" />
+          <Icon name="arrow-back" size={24} color="var(--color-foreground)" />
         </OpacityPressable>
       </View>
 
       {/* Client Header - Fluz style audience card */}
-      <View className="audience-card mb-4">
-        <View className="flex-row items-center p-6">
+      <View className="bg-card rounded-2xl p-6 mb-4 border border-border">
+        <View className="flex-row items-center">
           <View className="mr-4">
             {client.avatar_url ? (
               <Image
@@ -154,41 +154,41 @@ const ClientDetailScreen = () => {
                 className="w-18 h-18 rounded-full"
               />
             ) : (
-              <View className="w-18 h-18 rounded-full items-center justify-center bg-charcoal">
-                <Text className="text-4xl font-bold text-nav-text">
+              <View className="w-18 h-18 rounded-full items-center justify-center bg-muted">
+                <Text className="text-4xl font-bold text-foreground">
                   {client.name.charAt(0).toUpperCase()}
                 </Text>
               </View>
             )}
           </View>
           <View className="flex-1">
-            <Text className="text-heading text-ink">{client.name}</Text>
+            <Text className="text-heading text-foreground">{client.name}</Text>
             {client.company && (
-              <Text className="text-body text-muted-inverse mt-1">{client.company}</Text>
+              <Text className="text-body text-muted-foreground mt-1">{client.company}</Text>
             )}
           </View>
         </View>
       </View>
 
       {/* Contact Details - Fluz style comparison panel */}
-      <View className="comparison-panel mb-4">
-        <Text className="text-card-heading text-ink p-5 pb-2">Contact Details</Text>
+      <View className="bg-card rounded-2xl mb-4 border border-border">
+        <Text className="text-card-heading text-foreground p-5 pb-2">Contact Details</Text>
         {client.phone && (
-          <View className="flex-row items-center px-5 py-2 border-t border-rule">
-            <Icon name="call-outline" size={20} color="#aeaea6" className="w-6 mr-3" />
-            <Text className="text-body text-nav-text flex-1">{client.phone}</Text>
+          <View className="flex-row items-center px-5 py-2 border-t border-border">
+            <Icon name="call-outline" size={20} color="var(--color-muted-foreground)" className="w-6 mr-3" />
+            <Text className="text-body text-foreground flex-1">{client.phone}</Text>
           </View>
         )}
         {client.email && (
-          <View className="flex-row items-center px-5 py-2 border-t border-rule">
-            <Icon name="mail-outline" size={20} color="#aeaea6" className="w-6 mr-3" />
-            <Text className="text-body text-nav-text flex-1">{client.email}</Text>
+          <View className="flex-row items-center px-5 py-2 border-t border-border">
+            <Icon name="mail-outline" size={20} color="var(--color-muted-foreground)" className="w-6 mr-3" />
+            <Text className="text-body text-foreground flex-1">{client.email}</Text>
           </View>
         )}
         {client.address && (
-          <View className="flex-row items-center px-5 py-2 border-t border-rule">
-            <Icon name="location-outline" size={20} color="#aeaea6" className="w-6 mr-3" />
-            <Text className="text-body text-nav-text flex-1">{client.address}</Text>
+          <View className="flex-row items-center px-5 py-2 border-t border-border">
+            <Icon name="location-outline" size={20} color="var(--color-muted-foreground)" className="w-6 mr-3" />
+            <Text className="text-body text-foreground flex-1">{client.address}</Text>
           </View>
         )}
       </View>
@@ -198,13 +198,13 @@ const ClientDetailScreen = () => {
         <OpacityPressable
           onPress={() => setActiveTab("draft")}
           activeOpacity={0.8}
-          className={`flex-1 flex-row items-center justify-center gap-2 py-3 rounded-full feature-capsule ${
-            activeTab === "draft" ? "bg-charcoal text-nav-text" : "bg-stone text-ink"
+          className={`flex-1 flex-row items-center justify-center gap-2 py-3 rounded-full ${
+            activeTab === "draft" ? "bg-primary text-primary-foreground" : "bg-muted text-foreground"
           }`}
         >
           <Text className="text-eyebrow">Drafts</Text>
           <View className={`rounded-full px-3 py-0.5 ${
-            activeTab === "draft" ? "bg-nav-text/20" : "bg-stone-shade"
+            activeTab === "draft" ? "bg-primary-foreground/20" : "bg-border"
           }`}>
             <Text className="text-xs font-bold">{draftCount}</Text>
           </View>
@@ -212,13 +212,13 @@ const ClientDetailScreen = () => {
         <OpacityPressable
           onPress={() => setActiveTab("sent")}
           activeOpacity={0.8}
-          className={`flex-1 flex-row items-center justify-center gap-2 py-3 rounded-full feature-capsule ${
-            activeTab === "sent" ? "bg-charcoal text-nav-text" : "bg-stone text-ink"
+          className={`flex-1 flex-row items-center justify-center gap-2 py-3 rounded-full ${
+            activeTab === "sent" ? "bg-primary text-primary-foreground" : "bg-muted text-foreground"
           }`}
         >
           <Text className="text-eyebrow">Sent</Text>
           <View className={`rounded-full px-3 py-0.5 ${
-            activeTab === "sent" ? "bg-nav-text/20" : "bg-stone-shade"
+            activeTab === "sent" ? "bg-primary-foreground/20" : "bg-border"
           }`}>
             <Text className="text-xs font-bold">{sentCount}</Text>
           </View>
@@ -232,9 +232,9 @@ const ClientDetailScreen = () => {
       <Icon
         name={activeTab === "draft" ? "document-text-outline" : "send-outline"}
         size={48}
-        color="#aeaea6"
+        color="var(--color-muted-foreground)"
       />
-      <Text className="mt-3 text-body text-muted-inverse text-center">
+      <Text className="mt-3 text-body text-muted-foreground text-center">
         No {activeTab === "draft" ? "draft" : "sent"} quotes for this client
       </Text>
     </View>
@@ -245,24 +245,24 @@ const ClientDetailScreen = () => {
       onPress={() => handleViewQuote(item)}
       springConfig={SPRING_CONFIG.gentle}
       pressScale={0.98}
-      className="comparison-panel mb-4"
+      className="bg-card rounded-2xl p-4 mb-4 border border-border"
     >
       <View className="flex-row justify-between items-start mb-2">
         <View className="flex-1">
-          <Text className="text-card-heading text-nav-text">Quote #{item.quote_number}</Text>
+          <Text className="text-card-heading text-foreground">Quote #{item.quote_number}</Text>
           <Text
             className={`mt-1 inline-flex items-center px-3 py-1 rounded-full text-eyebrow ${
               item.status === "sent"
-                ? "bg-green/20 text-green"
-                : "bg-proof-gold/20 text-proof-gold"
+                ? "bg-primary/20 text-primary"
+                : "bg-accent/20 text-accent"
             }`}
           >
             {item.status.toUpperCase()}
           </Text>
         </View>
-        <Text className="text-stat text-green">{formatCurrency(item.total)}</Text>
+        <Text className="text-stat text-primary">{formatCurrency(item.total)}</Text>
       </View>
-      <Text className="text-body text-muted-inverse mb-4">{formatDate(item.date)}</Text>
+      <Text className="text-body text-muted-foreground mb-4">{formatDate(item.date)}</Text>
       <View className="flex-row gap-3">
         <OpacityPressable
           onPress={(e) => {
@@ -270,10 +270,10 @@ const ClientDetailScreen = () => {
             handleEditQuote(item);
           }}
           activeOpacity={0.8}
-          className="flex-1 flex-row items-center justify-center gap-2 py-2.5 rounded-xl border border-stone-shade bg-white"
+          className="flex-1 flex-row items-center justify-center gap-2 py-2.5 rounded-xl border border-border bg-background"
         >
-          <Icon name="create-outline" size={20} color="#21ba4c" />
-          <Text className="text-button text-green">Edit</Text>
+          <Icon name="create-outline" size={20} color="var(--color-primary)" />
+          <Text className="text-button text-primary">Edit</Text>
         </OpacityPressable>
         <OpacityPressable
           onPress={(e) => {
@@ -281,17 +281,17 @@ const ClientDetailScreen = () => {
             handleDeleteQuote(item.id);
           }}
           activeOpacity={0.8}
-          className="flex-1 flex-row items-center justify-center gap-2 py-2.5 rounded-xl border border-proof-purple/30 bg-white"
+          className="flex-1 flex-row items-center justify-center gap-2 py-2.5 rounded-xl border border-destructive/30 bg-background"
         >
-          <Icon name="trash-outline" size={20} color="#bb80ff" />
-          <Text className="text-button text-proof-purple">Delete</Text>
+          <Icon name="trash-outline" size={20} color="var(--color-destructive)" />
+          <Text className="text-button text-destructive">Delete</Text>
         </OpacityPressable>
       </View>
     </AnimatedPressable>
   );
 
   return (
-    <SafeArea className="flex-1 bg-canvas">
+    <SafeArea className="flex-1 bg-background">
       <FlatList
         data={filteredQuotes}
         keyExtractor={(item) => item.id}
@@ -304,7 +304,7 @@ const ClientDetailScreen = () => {
           <RefreshControl
             refreshing={refreshing}
             onRefresh={onRefresh}
-            colors={["#21ba4c"]}
+            colors={["var(--color-primary)"]}
           />
         }
         getItemLayout={(_, index) => ({

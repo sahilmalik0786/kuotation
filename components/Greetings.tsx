@@ -9,10 +9,10 @@ const Greetings = () => {
   return (
     <View className="w-11/12 p-1 mt-2 mb-5">
       <View className="flex w-full flex-row gap-2 items-center">
-        <Text className="text-lg text-ink">Good Morning,</Text>
+        <Text className="text-lg text-foreground">Good Morning,</Text>
         <Text className="text-xl text-muted-foreground capitalize">{name}</Text>
       </View>
-      <Text className="text-body text-muted-inverse">
+      <Text className="text-body text-muted-foreground">
         Here&apos;s what&apos;s happening with your quotes today.
       </Text>
     </View>

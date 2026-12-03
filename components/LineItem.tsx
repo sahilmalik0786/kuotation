@@ -37,9 +37,9 @@ const LineItem = ({
         <OpacityPressable
           onPress={() => onRemove(index)}
           activeOpacity={0.5}
-          className="p-2 rounded-full bg-proof-purple/10"
+          className="p-2 rounded-full bg-muted"
         >
-          <Icon name="trash-outline" size={20} color="#bb80ff" />
+          <Icon name="trash-outline" size={20} color="var(--color-muted-foreground)" />
         </OpacityPressable>
       </View>
 
@@ -48,32 +48,32 @@ const LineItem = ({
           placeholder="Description"
           value={description}
           onChangeText={(value) => onChange(index, "description", value)}
-          className="border border-border rounded-xl p-3 bg-white"
-          placeholderTextColor="rgba(0, 0, 0, 0.4)"
+          className="border border-border rounded-xl p-3 bg-card"
+          placeholderTextColor="var(--color-muted-foreground)"
         />
         <View className="flex-row gap-2">
           <TextInput
             placeholder="Qty"
             value={qty}
             onChangeText={(value) => onChange(index, "qty", value)}
-            className="border border-border rounded-xl p-3 bg-white flex-1"
-            placeholderTextColor="rgba(0, 0, 0, 0.4)"
+            className="border border-border rounded-xl p-3 bg-card flex-1"
+            placeholderTextColor="var(--color-muted-foreground)"
             keyboardType="numeric"
           />
           <TextInput
             placeholder="Rate"
             value={rate}
             onChangeText={(value) => onChange(index, "rate", value)}
-            className="border border-border rounded-xl p-3 bg-white flex-1"
-            placeholderTextColor="rgba(0, 0, 0, 0.4)"
+            className="border border-border rounded-xl p-3 bg-card flex-1"
+            placeholderTextColor="var(--color-muted-foreground)"
             keyboardType="decimal-pad"
           />
           <TextInput
             placeholder="Amount"
             value={amount}
             onChangeText={(value) => onChange(index, "amount", value)}
-            className="border border-border rounded-xl p-3 bg-white flex-1"
-            placeholderTextColor="rgba(0, 0, 0, 0.4)"
+            className="border border-border rounded-xl p-3 bg-card flex-1"
+            placeholderTextColor="var(--color-muted-foreground)"
             keyboardType="decimal-pad"
             editable={false}
           />
