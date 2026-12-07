@@ -1,4 +1,4 @@
-import { Easing } from 'react-native-reanimated';
+import { Easing } from "react-native-reanimated";
 
 /**
  * Animation presets for consistent, polished transitions across the app
@@ -33,38 +33,38 @@ export const EASING = {
 export const SCREEN_ANIMATIONS = {
   // Default push transition (slide from right on iOS)
   push: {
-    animation: 'ios_from_right' as const,
+    animation: "ios_from_right" as const,
     animationDuration: DURATION.normal,
   },
   // Modal presentation (slide up from bottom)
   modal: {
-    presentation: 'modal' as const,
-    animation: 'slide_from_bottom' as const,
+    presentation: "modal" as const,
+    animation: "slide_from_bottom" as const,
     animationDuration: DURATION.modal,
   },
   // Modal with fade
   modalFade: {
-    presentation: 'modal' as const,
-    animation: 'fade' as const,
+    presentation: "modal" as const,
+    animation: "fade" as const,
     animationDuration: DURATION.modal,
   },
   // No animation (for instant switches)
   none: {
-    animation: 'none' as const,
+    animation: "none" as const,
   },
   // Card style (iOS-style push)
   card: {
-    animation: 'ios_from_right' as const,
+    animation: "ios_from_right" as const,
     animationDuration: DURATION.normal,
   },
   // Simple push (lighter weight)
   simplePush: {
-    animation: 'simple_push' as const,
+    animation: "simple_push" as const,
     animationDuration: DURATION.normal,
   },
   // Fade transition
   fade: {
-    animation: 'fade' as const,
+    animation: "fade" as const,
     animationDuration: DURATION.fast,
   },
 } as const;
@@ -100,17 +100,17 @@ export const SPRING_CONFIG = {
 export const LAYOUT_ANIMATION = {
   duration: DURATION.fast,
   create: {
-    type: 'spring' as const,
+    type: "spring" as const,
     damping: 15,
     stiffness: 150,
   },
   update: {
-    type: 'spring' as const,
+    type: "spring" as const,
     damping: 15,
     stiffness: 150,
   },
   delete: {
-    type: 'timing' as const,
+    type: "timing" as const,
     duration: DURATION.fast,
     easing: EASING.standard,
   },

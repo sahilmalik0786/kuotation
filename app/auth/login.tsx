@@ -3,8 +3,8 @@ import { useAuth } from "@/context/AuthContext";
 import "@/global.css";
 import { SPRING_CONFIG } from "@/lib/animations";
 import Icon from "@react-native-vector-icons/ionicons";
-import { router } from "expo-router";
-import React, { useState } from "react";
+import { router, useLocalSearchParams } from "expo-router";
+import React, { useState, useEffect } from "react";
 import {
   ActivityIndicator,
   Alert,
@@ -18,10 +18,19 @@ import {
 
 const LoginScreen = () => {
   const { signIn, signUp, sendMagicLink, loading: authLoading } = useAuth();
+  const { mode } = useLocalSearchParams<{ mode?: string }>();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [isSignUp, setIsSignUp] = useState(false);
+  const [isSignUp, setIsSignUp] = useState(mode === 'signup');
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (mode === 'signup') {
+      setIsSignUp(true);
+    } else if (mode === 'login') {
+      setIsSignUp(false);
+    }
+  }, [mode]);
 
   const validateEmail = (email: string) => {
     return /\S+@\S+\.\S+/.test(email);

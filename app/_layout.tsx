@@ -7,6 +7,7 @@ import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import React, { useEffect } from "react";
 import { View } from "react-native";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
 
 SplashScreen.preventAutoHideAsync();
 
@@ -22,31 +23,29 @@ const AppStack = () => {
   }
 
   return (
-    <Stack
-      screenOptions={{
-        statusBarStyle: "dark",
-        statusBarBackgroundColor: "white",
-        headerShown: false,
-        animation: SCREEN_ANIMATIONS.card.animation,
-        animationDuration: SCREEN_ANIMATIONS.card.animationDuration,
-      }}
-    >
+    <Stack screenOptions={{ headerShown: false }}>
       {user ? (
         <Stack.Screen name="(tabs)" options={{ animation: "fade" }} />
       ) : (
         <Stack.Screen
-          name="auth/login"
+          name="onboarding"
           options={{
-            animation: SCREEN_ANIMATIONS.push.animation,
-            animationDuration: SCREEN_ANIMATIONS.push.animationDuration,
+            animation: "none",
+            statusBarStyle: "dark",
           }}
         />
       )}
       <Stack.Screen
-        name="newQuoteEdit"
+        name="auth/login"
         options={{
           animation: SCREEN_ANIMATIONS.push.animation,
           animationDuration: SCREEN_ANIMATIONS.push.animationDuration,
+        }}
+      />
+      <Stack.Screen
+        name="newQuoteEdit"
+        options={{
+          animation: SCREEN_ANIMATIONS.push.animation,
         }}
       />
       <Stack.Screen
@@ -70,10 +69,12 @@ const AppStack = () => {
 const RootContent = () => {
   useTheme(); // Subscribe to theme changes
   return (
-    <View style={{ flex: 1 }}>
-      <StatusBarSpacer />
-      <AppStack />
-    </View>
+    <GestureHandlerRootView>
+      <View style={{ flex: 1, backgroundColor: "#ffffff" }}>
+        <StatusBarSpacer />
+        <AppStack />
+      </View>
+    </GestureHandlerRootView>
   );
 };
 
