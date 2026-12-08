@@ -1,49 +1,21 @@
-import { FountainPenReveal } from "@/components/PenAnime";
+import { OnboardingPenScreen } from "@/components/PenAnime";
 import { router } from "expo-router";
-import React, { useState } from "react";
-import { Dimensions, StyleSheet, View } from "react-native";
+import React from "react";
+import { StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-const { width } = Dimensions.get("window");
-
-const onboardingSteps = [
-  {
-    title: "Create Professional Quotes",
-    description:
-      "Build beautiful quotations in seconds. Manage your line items, taxes, and client details with ease.",
-    icon: "document-text-outline" as any,
-  },
-  {
-    title: "Manage Clients Easily",
-    description:
-      "Keep all your client information in one place. Add contacts from your phone and track their quote history.",
-    icon: "people-outline" as any,
-  },
-  {
-    title: "Ready to Get Started?",
-    description:
-      "Join thousands of professionals using Kuotation to grow their business.",
-    icon: "rocket-outline" as any,
-  },
-];
-
 export default function OnboardingScreen() {
-  const [currentStep, setCurrentStep] = useState(0);
-
-  const handleNext = () => {
-    if (currentStep < onboardingSteps.length - 1) {
-      setCurrentStep(currentStep + 1);
-    } else {
-      router.replace({ pathname: "/auth/login", params: { mode: "login" } });
-    }
+  const handleLogin = () => {
+    return router.push({ pathname: "/auth/login", params: { mode: "login" } });
   };
-
-  const step = onboardingSteps[currentStep];
+  const handleSignup = () => {
+    return router.push({ pathname: "/auth/login", params: { mode: "signup" } });
+  };
 
   return (
     <SafeAreaView style={styles.screen}>
       <View style={styles.content}>
-        <FountainPenReveal />
+        <OnboardingPenScreen onLogin={handleLogin} onSignup={handleSignup} />
       </View>
     </SafeAreaView>
   );
